@@ -49,7 +49,7 @@ A spec volta ao autor enquanto houver ajustes; depois de aprovada, só fecha qua
 
 | Artefato | Caminho | Conteúdo |
 | --- | --- | --- |
-| Constituição | `specs/constitution.md` | Princípios imutáveis: arquitetura em camadas, conteúdo em dados, testes obrigatórios, RNG com seed |
+| Constituição | `.specify/memory/constitution.md` | Princípios imutáveis: arquitetura em camadas, conteúdo em dados, testes obrigatórios, RNG com seed |
 | Glossário | `specs/glossary.md` | Termos do domínio (run, onda, upgrade, evolução, colecionável) com significado único |
 | Spec de feature | `specs/NNN-nome/spec.md` | O quê e por quê: histórias, regras de negócio, critérios de aceitação, fora de escopo |
 | Plano técnico | `specs/NNN-nome/plan.md` | Como: módulos afetados, dados novos, sinais, riscos |

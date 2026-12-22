@@ -1,252 +1,200 @@
 ---
 
-description: "Task list template for feature implementation"
+description: "Modelo de lista de tarefas para implementação de uma feature"
 ---
 
-# Tasks: [FEATURE NAME]
+# Tarefas: [NOME DA FEATURE]
 
-**Input**: [Design documents](./)
+**Entrada**: [Documentos da feature](./)
 
-**Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
+**Pré-requisitos**: plan.md e spec.md aprovados; research.md, data-model.md e contracts/, se existirem
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Testes**: OBRIGATÓRIOS, escritos antes da implementação (princípio V da constituição). Todo critério de
+aceitação da spec tem ao menos uma tarefa de teste, que cita o ID da regra.
 
-**Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
+**Organização**: por história, para que cada uma seja implementada e testada de forma independente.
+Dentro de cada história: Testes → Dados → Código.
 
-## Format: `[ID] [P?] [Story] Description`
+## Formato: `- [ ] [ID] [P?] [História?] Descrição com caminho do arquivo`
 
-- **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
-- Include exact file paths in descriptions
+- **[P]**: pode rodar em paralelo (arquivos diferentes, sem depender de tarefa incompleta)
+- **[História]**: história da spec (US1, US2...); só nas fases de história
+- **Tarefa de teste**: DEVE citar o ID da regra verificada (`RN-NNN-MM`), que também aparece no teste
+- **Tarefa de dados**: só altera arquivos em `data/`; nunca se mistura com código na mesma tarefa
+- **Tarefa de código**: só altera arquivos em `src/`; cita as regras que implementa
 
-## Path Conventions
+## Caminhos
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+| Caminho | Conteúdo |
+| --- | --- |
+| `data/schemas/` | Schemas JSON |
+| `data/enemies/`, `data/weapons/`, `data/upgrades/`, `data/stages/`, `data/collectibles/`, `data/achievements/` | Conteúdo e valores de balanceamento |
+| `src/domain/` | Regras puras, sem herdar de `Node` |
+| `src/systems/`, `src/behaviors/` | Nós do Godot que executam as regras e publicam sinais |
+| `src/presentation/` | HUD, menus, efeitos e áudio; só escuta sinais |
+| `src/platform/` | Save, entrada e Steam |
+| `tests/domain/` | Regras puras, em modo headless |
+| `tests/systems/` | Cenas pequenas, em modo headless |
+| `tests/simulation/` | Runs com bot e seed fixa |
 
 <!--
   ============================================================================
-  IMPORTANT: The tasks below are SAMPLE TASKS for illustration purposes only.
+  IMPORTANTE: as tarefas abaixo são EXEMPLOS. O comando /speckit-tasks DEVE
+  substituí-las por tarefas reais, derivadas de spec.md, plan.md, data-model.md
+  e contracts/, e não deve manter os exemplos no tasks.md gerado.
 
-  The /speckit-tasks command MUST replace these with actual tasks based on:
-  - User stories from spec.md (with their priorities P1, P2, P3...)
-  - Feature requirements from plan.md
-  - Entities from data-model.md
-  - Endpoints from contracts/
+  A skill /speckit-tasks trata testes como opcionais, "se solicitados". Neste
+  projeto a constituição os exige: considere-os SEMPRE solicitados.
 
-  Tasks MUST be organized by user story so each story can be:
-  - Implemented independently
-  - Tested independently
-  - Delivered as an MVP increment
-
-  DO NOT keep these sample tasks in the generated tasks.md file.
+  Escreva as tarefas em português do Brasil. Remova subseções sem tarefas,
+  exceto a de testes. Não escreva valores de balanceamento nas tarefas.
+  O nome dos arquivos de teste segue o framework adotado (GUT ou gdUnit4).
   ============================================================================
 -->
 
-## Phase 1: Setup (Shared Infrastructure)
+## Fase 1: Preparação (Setup)
 
-**Purpose**: Project initialization and basic structure
+**Objetivo**: estrutura e configuração necessárias à feature
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
-
----
-
-## Phase 2: Foundational (Blocking Prerequisites)
-
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
-
-**⚠️ CRITICAL**: No user story work can begin until this phase is complete
-
-Examples of foundational tasks (adjust based on your project):
-
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
-
-**Checkpoint**: Foundation ready - user story implementation can now begin in parallel
+- [ ] T001 Criar as pastas previstas no plano em src/domain/ e tests/domain/
+- [ ] T002 [P] Configurar [ferramenta] em [caminho]
 
 ---
 
-## Phase 3: User Story 1 - [Title] (Priority: P1) 🎯 MVP
+## Fase 2: Fundação (Foundational)
 
-**Goal**: [Brief description of what this story delivers]
+**Objetivo**: base compartilhada por todas as histórias
 
-**Independent Test**: [How to verify this story works on its own]
+**⚠️ CRÍTICO**: nenhuma história começa antes do fim desta fase
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Testes da Fundação
 
-> **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
+- [ ] T003 [P] Escrever teste de RN-[NNN]-01 ([resumo]) em tests/domain/test_[base].gd
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+### Dados da Fundação
 
-### Implementation for User Story 1
+- [ ] T004 [P] Criar schema de [entidade] em data/schemas/[entidade].json
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+### Código da Fundação
 
-**Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
+- [ ] T005 Implementar [regra base] (RN-[NNN]-01) em src/domain/[base].gd
+
+**Ponto de verificação**: testes da fundação passam e os dados são válidos
 
 ---
 
-## Phase 4: User Story 2 - [Title] (Priority: P2)
+## Fase 3: História 1 (US1) - [Título] (Prioridade: P1) 🎯 MVP
 
-**Goal**: [Brief description of what this story delivers]
+**Objetivo**: [O que esta história entrega]
 
-**Independent Test**: [How to verify this story works on its own]
+**Teste independente**: [Como verificar esta história sozinha]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Testes da História 1 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+> **Escreva estes testes PRIMEIRO e confirme que FALHAM antes de implementar**
 
-### Implementation for User Story 2
+- [ ] T006 [P] [US1] Escrever teste de RN-[NNN]-02 ([resumo]) em tests/domain/test_[regra].gd
+- [ ] T007 [P] [US1] Escrever teste de RN-[NNN]-03 ([sinal emitido]) em tests/systems/test_[sistema].gd
+- [ ] T008 [P] [US1] Escrever simulação com seed fixa de RN-[NNN]-04 ([faixa esperada]) em tests/simulation/test_[cenario].gd
 
-- [ ] T020 [P] [US2] Create [Entity] model in src/models/[entity].py
-- [ ] T021 [US2] Implement [Service] in src/services/[service].py
-- [ ] T022 [US2] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T023 [US2] Integrate with User Story 1 components (if needed)
+### Dados da História 1
 
-**Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
+- [ ] T009 [US1] Estender o schema de [entidade] em data/schemas/[entidade].json
+- [ ] T010 [US1] Criar [conteúdo] em data/[tipo]/[id].json e validá-lo pelo schema (depende de T009)
 
----
+### Código da História 1
 
-## Phase 5: User Story 3 - [Title] (Priority: P3)
+- [ ] T011 [US1] Implementar [regra] (RN-[NNN]-02, RN-[NNN]-04) em src/domain/[regra].gd
+- [ ] T012 [US1] Executar a regra e publicar [sinal] (RN-[NNN]-03) em src/systems/[sistema].gd (depende de T011)
+- [ ] T013 [US1] Exibir [elemento] ao receber [sinal] em src/presentation/[area]/[elemento].gd (depende de T012)
 
-**Goal**: [Brief description of what this story delivers]
-
-**Independent Test**: [How to verify this story works on its own]
-
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
-
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
-
-### Implementation for User Story 3
-
-- [ ] T026 [P] [US3] Create [Entity] model in src/models/[entity].py
-- [ ] T027 [US3] Implement [Service] in src/services/[service].py
-- [ ] T028 [US3] Implement [endpoint/feature] in src/[location]/[file].py
-
-**Checkpoint**: All user stories should now be independently functional
+**Ponto de verificação**: todos os testes da História 1 passam e ela funciona sozinha
 
 ---
 
-[Add more user story phases as needed, following the same pattern]
+## Fase 4: História 2 (US2) - [Título] (Prioridade: P2)
+
+**Objetivo**: [O que esta história entrega]
+
+**Teste independente**: [Como verificar esta história sozinha]
+
+### Testes da História 2 (OBRIGATÓRIOS) ⚠️
+
+- [ ] T014 [P] [US2] Escrever teste de RN-[NNN]-05 ([resumo]) em tests/domain/test_[regra].gd
+
+### Dados da História 2
+
+- [ ] T015 [P] [US2] Criar [conteúdo] em data/[tipo]/[id].json e validá-lo pelo schema
+
+### Código da História 2
+
+- [ ] T016 [US2] Implementar [regra] (RN-[NNN]-05) em src/domain/[regra].gd
+
+**Ponto de verificação**: Histórias 1 e 2 funcionam, juntas e separadas
 
 ---
 
-## Phase N: Polish & Cross-Cutting Concerns
-
-**Purpose**: Improvements that affect multiple user stories
-
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
-- [ ] TXXX Run quickstart.md validation
+[Acrescente uma fase por história, no mesmo padrão]
 
 ---
 
-## Dependencies & Execution Order
+## Fase N: Acabamento e Definição de Pronto (Polish)
 
-### Phase Dependencies
+**Objetivo**: ajustes que atravessam histórias e verificação final da spec
 
-- **Setup (Phase 1)**: No dependencies - can start immediately
-- **Foundational (Phase 2)**: Depends on Setup completion - BLOCKS all user stories
-- **User Stories (Phase 3+)**: All depend on Foundational phase completion
-  - User stories can then proceed in parallel (if staffed)
-  - Or sequentially in priority order (P1 → P2 → P3)
-- **Polish (Final Phase)**: Depends on all desired user stories being complete
-
-### User Story Dependencies
-
-- **User Story 1 (P1)**: Can start after Foundational (Phase 2) - No dependencies on other stories
-- **User Story 2 (P2)**: Can start after Foundational (Phase 2) - May integrate with US1 but should be independently testable
-- **User Story 3 (P3)**: Can start after Foundational (Phase 2) - May integrate with US1/US2 but should be independently testable
-
-### Within Each User Story
-
-- Tests (if included) MUST be written and FAIL before implementation
-- Models before services
-- Services before endpoints
-- Core implementation before integration
-- Story complete before moving to next priority
-
-### Parallel Opportunities
-
-- All Setup tasks marked [P] can run in parallel
-- All Foundational tasks marked [P] can run in parallel (within Phase 2)
-- Once Foundational phase completes, all user stories can start in parallel (if team capacity allows)
-- All tests for a user story marked [P] can run in parallel
-- Models within a story marked [P] can run in parallel
-- Different user stories can be worked on in parallel by different team members
+- [ ] TXXX Refatorar [o quê] em [caminho], mantendo os testes verdes
+- [ ] TXXX Executar o teste de carga em tests/simulation/ (se a feature afetar a densidade da tela)
+- [ ] TXXX Confirmar que todo critério de aceitação tem teste que passa e cita o ID da regra
+- [ ] TXXX Confirmar que os dados novos em data/ são válidos pelos schemas
+- [ ] TXXX Confirmar que nenhuma regra em src/ está fora de spec.md
+- [ ] TXXX Jogar manualmente por 10 minutos sem erro (verificação humana)
+- [ ] TXXX Atualizar spec.md com o que mudou durante a implementação
 
 ---
 
-## Parallel Example: User Story 1
+## Cobertura das Regras
 
-```bash
-# Launch all tests for User Story 1 together (if tests requested):
-Task: "Contract test for [endpoint] in tests/contract/test_[name].py"
-Task: "Integration test for [user journey] in tests/integration/test_[name].py"
+<!-- Uma linha por regra da spec. Regra sem tarefa de teste é lacuna: corrija antes de implementar. -->
 
-# Launch all models for User Story 1 together:
-Task: "Create [Entity1] model in src/models/[entity1].py"
-Task: "Create [Entity2] model in src/models/[entity2].py"
+| Regra | Tarefas de teste | Tarefas de dados | Tarefas de código |
+| --- | --- | --- | --- |
+| RN-[NNN]-01 | T003 | T004 | T005 |
+| RN-[NNN]-02 | T006 | T009, T010 | T011 |
+
+---
+
+## Dependências e Ordem de Execução
+
+- **Preparação**: sem dependências
+- **Fundação**: depende da Preparação e bloqueia todas as histórias
+- **Histórias**: dependem da Fundação; seguem a ordem de prioridade (P1 → P2 → P3)
+- **Acabamento**: depende de todas as histórias desejadas
+
+Dentro de cada história:
+
+1. Testes escritos e falhando
+2. Dados: schema antes do conteúdo
+3. Código, de baixo para cima: domínio → sistemas → apresentação
+
+### Exemplo de Paralelismo: História 1
+
+```text
+T006 em tests/domain/test_[regra].gd
+T007 em tests/systems/test_[sistema].gd
+T008 em tests/simulation/test_[cenario].gd
 ```
 
 ---
 
-## Implementation Strategy
+## Estratégia de Implementação
 
-### MVP First (User Story 1 Only)
+1. Concluir Preparação e Fundação
+2. Concluir a História 1 e **PARAR para validar**: ela é o MVP da feature
+3. Acrescentar uma história por vez, sem quebrar as anteriores
+4. Fechar com o Acabamento e a definição de pronto
 
-1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
-3. Complete Phase 3: User Story 1
-4. **STOP and VALIDATE**: Test User Story 1 independently
-5. Deploy/demo if ready
+## Notas
 
-### Incremental Delivery
-
-1. Complete Setup + Foundational → Foundation ready
-2. Add User Story 1 → Test independently → Deploy/Demo (MVP!)
-3. Add User Story 2 → Test independently → Deploy/Demo
-4. Add User Story 3 → Test independently → Deploy/Demo
-5. Each story adds value without breaking previous stories
-
-### Parallel Team Strategy
-
-With multiple developers:
-
-1. Team completes Setup + Foundational together
-2. Once Foundational is done:
-   - Developer A: User Story 1
-   - Developer B: User Story 2
-   - Developer C: User Story 3
-3. Stories complete and integrate independently
-
----
-
-## Notes
-
-- [P] tasks = different files, no dependencies
-- [Story] label maps task to specific user story for traceability
-- Each user story should be independently completable and testable
-- Verify tests fail before implementing
-- Commit after each task or logical group
-- Stop at any checkpoint to validate story independently
-- Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
+- Commits em português do Brasil, por tarefa ou grupo lógico, citando os IDs das regras
+- Evite tarefas vagas, conflitos no mesmo arquivo e dependências entre histórias que impeçam testá-las
+  sozinhas

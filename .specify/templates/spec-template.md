@@ -1,131 +1,131 @@
-# Feature Specification: [FEATURE NAME]
+# Especificação da Feature: [NOME DA FEATURE]
 
-**Feature Branch**: `[###-feature-name]`
+**Spec**: `[NNN-nome-da-feature]`
 
-**Created**: [DATE]
+**Criada em**: [DATE]
 
-**Status**: Draft
+**Status**: Rascunho
 
-**Input**: User description: "$ARGUMENTS"
-
-## User Scenarios & Testing *(mandatory)*
+**Entrada**: Descrição do usuário: "$ARGUMENTS"
 
 <!--
-  IMPORTANT: User stories should be PRIORITIZED as user journeys ordered by importance.
-  Each user story/journey must be INDEPENDENTLY TESTABLE - meaning if you implement just ONE of them,
-  you should still have a viable MVP (Minimum Viable Product) that delivers value.
+  Escreva a spec em português do Brasil. Ela define O QUÊ e POR QUÊ; o COMO fica em plan.md.
+  Valores de balanceamento não entram aqui: a spec define a regra, os arquivos em data/ definem o número.
+  Tamanho: a feature deve caber em 1 a 3 semanas de trabalho solo; se não couber, divida.
 
-  Assign priorities (P1, P2, P3, etc.) to each story, where P1 is the most critical.
-  Think of each story as a standalone slice of functionality that can be:
-  - Developed independently
-  - Tested independently
-  - Deployed independently
-  - Demonstrated to users independently
+  Equivalência com os nomes usados pelas skills do Spec Kit:
+  - User Scenarios / User Stories (US1, US2...)  -> Histórias
+  - Functional Requirements (FR-###)             -> Regras de Negócio (RN-NNN-MM)
+  - Acceptance Scenarios                         -> Critérios de Aceitação
+  - Edge Cases                                   -> Casos de Limite
+  - Key Entities                                 -> Dados Afetados
+  - Success Criteria (SC-###)                    -> Critérios de Sucesso (CS-NNN-MM)
+  - Assumptions                                  -> Premissas
+  Use sempre os IDs RN e CS; não crie IDs FR nem SC.
+
+  Remova os comentários e os exemplos ao preencher.
 -->
 
-### User Story 1 - [Brief Title] (Priority: P1)
+## Contexto *(obrigatório)*
 
-[Describe this user journey in plain language]
+[Que problema esta feature resolve e qual é o objetivo do jogador. Cite a seção relevante de docs/gdd.md.]
 
-**Why this priority**: [Explain the value and why it has this priority level]
+## Histórias *(obrigatório)*
 
-**Independent Test**: [Describe how this can be tested independently - e.g., "Can be fully tested by [specific action] and delivers [specific value]"]
+<!--
+  Ordene por prioridade (P1 é a mais crítica). Cada história deve poder ser implementada, testada e
+  demonstrada sozinha: só com a P1 já deve existir algo que se possa jogar ou verificar.
+-->
 
-**Acceptance Scenarios**:
+### História 1 (US1) - [Título curto] (Prioridade: P1)
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-2. **Given** [initial state], **When** [action], **Then** [expected outcome]
+Como [piloto], quero [ação ou capacidade] para [benefício].
+
+**Por que esta prioridade**: [Valor entregue]
+
+**Teste independente**: [Como verificar esta história sozinha]
+
+**Regras cobertas**: RN-[NNN]-01, RN-[NNN]-02
 
 ---
 
-### User Story 2 - [Brief Title] (Priority: P2)
+### História 2 (US2) - [Título curto] (Prioridade: P2)
 
-[Describe this user journey in plain language]
+Como [piloto], quero [ação ou capacidade] para [benefício].
 
-**Why this priority**: [Explain the value and why it has this priority level]
+**Por que esta prioridade**: [Valor entregue]
 
-**Independent Test**: [Describe how this can be tested independently]
+**Teste independente**: [Como verificar esta história sozinha]
 
-**Acceptance Scenarios**:
+**Regras cobertas**: RN-[NNN]-03
 
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-
----
-
-### User Story 3 - [Brief Title] (Priority: P3)
-
-[Describe this user journey in plain language]
-
-**Why this priority**: [Explain the value and why it has this priority level]
-
-**Independent Test**: [Describe how this can be tested independently]
-
-**Acceptance Scenarios**:
-
-1. **Given** [initial state], **When** [action], **Then** [expected outcome]
-
----
-
-[Add more user stories as needed, each with an assigned priority]
-
-### Edge Cases
+## Regras de Negócio *(obrigatório)*
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right edge cases.
+  Uma regra por linha, testável e sem ambiguidade. ID: RN-<número da spec>-<sequência>.
+  IDs são estáveis: não renumere nem reutilize, pois testes e commits os citam.
+  Para valor ajustável, descreva a regra e aponte o campo do dado.
+  Marque dúvidas com [NEEDS CLARIFICATION: pergunta] e repita-as em Questões em Aberto.
 -->
 
-- What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- **RN-[NNN]-01**: [Ex.: "Ao subir de nível, o jogo DEVE pausar e oferecer 3 upgrades distintos."]
+- **RN-[NNN]-02**: [Ex.: "O XP excedente DEVE ser mantido ao subir de nível."]
+- **RN-[NNN]-03**: [Regra]
 
-## Requirements *(mandatory)*
+## Critérios de Aceitação *(obrigatório)*
 
 <!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right functional requirements.
+  Toda regra precisa de ao menos um critério, e todo critério vira um teste automatizado que cita o ID.
+  Números nos cenários são dados de teste, não valores de balanceamento.
 -->
 
-### Functional Requirements
+**RN-[NNN]-01** (US1) — [Resumo da regra verificada]
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+```
+Dado que [estado inicial]
+Quando [ação ou evento]
+Então [resultado observável]
+E [resultado adicional]
+```
 
-*Example of marking unclear requirements:*
+**RN-[NNN]-02** (US1) — [Resumo da regra verificada]
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+```
+Dado que [estado inicial]
+Quando [ação ou evento]
+Então [resultado observável]
+```
 
-### Key Entities *(include if feature involves data)*
+### Casos de Limite
 
-- **[Entity 1]**: [What it represents, key attributes without implementation]
-- **[Entity 2]**: [What it represents, relationships to other entities]
+<!-- Se um caso definir comportamento novo, ele precisa de regra e critério próprios. -->
 
-## Success Criteria *(mandatory)*
+- O que acontece quando [condição de limite]? [Resposta] (RN-[NNN]-[MM])
 
-<!--
-  ACTION REQUIRED: Define measurable success criteria.
-  These must be technology-agnostic and measurable.
--->
+## Dados Afetados *(obrigatório)*
 
-### Measurable Outcomes
+<!-- Se a feature não alterar dados, escreva "Nenhum". -->
 
-- **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
-- **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+| Schema | Mudança | Conteúdo |
+| --- | --- | --- |
+| `data/schemas/[nome].json` | [Criado ou alterado] | [Campos e significado, sem valores de balanceamento] |
 
-## Assumptions
+## Fora de Escopo *(obrigatório)*
 
-<!--
-  ACTION REQUIRED: The content in this section represents placeholders.
-  Fill them out with the right assumptions based on reasonable defaults
-  chosen when the feature description did not specify certain details.
--->
+- [O que esta spec deliberadamente não cobre e, se souber, qual spec cobrirá]
 
-- [Assumption about target users, e.g., "Users have stable internet connectivity"]
-- [Assumption about scope boundaries, e.g., "Mobile support is out of scope for v1"]
-- [Assumption about data/environment, e.g., "Existing authentication system will be reused"]
-- [Dependency on existing system/service, e.g., "Requires access to the existing user profile API"]
+## Critérios de Sucesso *(obrigatório)*
+
+<!-- Resultados mensuráveis da feature como um todo, sem citar tecnologia. -->
+
+- **CS-[NNN]-01**: [Ex.: "Em simulação com seed fixa, a mediana de nível fica na faixa definida."]
+
+## Premissas
+
+- [Padrão assumido porque a descrição não especificou, ou dependência de outra spec]
+
+## Questões em Aberto *(obrigatório)*
+
+<!-- Qualquer item aqui bloqueia a aprovação. Quando não houver nenhum, escreva "Nenhuma". -->
+
+- [Decisão pendente]
