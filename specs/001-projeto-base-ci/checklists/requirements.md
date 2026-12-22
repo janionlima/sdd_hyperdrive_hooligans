@@ -31,8 +31,8 @@
 
 ## Notas
 
-- Resolvido em 2026-12-22: push direto na `main` permitido, com verificação local antes do envio
-  (RN-001-18, RN-001-20 e RN-001-21).
+- Resolvido em 2026-12-22: a `main` remota só aceita commits verificados, sem isenções, e há verificação
+  local antes do envio (RN-001-18, RN-001-20 e RN-001-21).
 - Pastas, JSON, GitHub e a engine aparecem porque são o próprio objeto do pedido ou restrições da
   constituição. O público desta spec é quem desenvolve o jogo, então o texto é técnico por natureza.
 - Itens incompletos exigem ajuste na spec antes de `/speckit-plan`.

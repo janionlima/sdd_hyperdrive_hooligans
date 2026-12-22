@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-12-22
 
-**Status**: Aprovada em 2026-12-22
+**Status**: Aprovada em 2026-12-22 (RN-001-18 revisada na mesma data, com o plano)
 
 **Entrada**: Descrição do usuário: "Spec 001 — Projeto base e integração contínua (Etapa 0 do roadmap em docs/gdd.md, seções 'Arquitetura técnica' e 'Qualidade'). Objetivo: ter o esqueleto do jogo e um pipeline que impeça código ou dado inválido de entrar no repositório, antes de qualquer mecânica."
 
@@ -141,8 +141,8 @@ merge ficar bloqueado; corrigir o dado e ver o merge ser liberado.
   Windows.
 - **RN-001-17**: Se a validação ou qualquer teste falhar, a verificação DEVE ser marcada como falha e
   indicar qual das etapas falhou.
-- **RN-001-18**: Um pull request para a `main` cuja verificação falhou ou não terminou NÃO DEVE poder ser
-  mesclado. O push direto na `main` continua permitido.
+- **RN-001-18**: A `main` do repositório remoto NÃO DEVE receber um commit cuja verificação falhou ou não
+  terminou, seja por pull request, seja por push direto. Não há isenção, nem para administradores.
 - **RN-001-19**: As verificações da integração contínua DEVEM ser executáveis localmente pelos mesmos
   comandos.
 - **RN-001-20**: Em um clone com a verificação local ativada, todo push DEVE antes rodar a validação de
@@ -345,9 +345,18 @@ E a validação de dados aparece como a etapa que falhou
 
 ```
 Dado um pull request para a main cuja verificação falhou
-Quando se tenta mesclá-lo
+Quando se tenta mesclá-lo, inclusive como administrador
 Então o merge é impedido
 E passa a ser permitido quando um novo commit faz a verificação passar
+```
+
+**RN-001-18** (US4) — Push direto na main exige verificação aprovada
+
+```
+Dado um commit cuja verificação falhou, ou ainda não terminou, no repositório remoto
+Quando se tenta enviá-lo direto para a main, inclusive como administrador
+Então o push é recusado
+E o push de um commit já verificado com sucesso é aceito
 ```
 
 **RN-001-19** (US4) — O mesmo resultado localmente
@@ -373,8 +382,8 @@ E o repositório remoto não recebe o commit
 
 ```
 Dado um clone com a verificação local ativada
-E um commit na main em que todas as verificações passam
-Quando se faz o push
+E um commit em que todas as verificações passam
+Quando se faz o push para um branch de verificação
 Então o commit chega ao repositório remoto
 ```
 
@@ -415,8 +424,9 @@ Então as duas execuções terminam em sucesso
 - O que acontece quando o nome do arquivo e o identificador diferem só em maiúsculas e minúsculas? São
   considerados diferentes, em qualquer sistema, e a validação falha (RN-001-25).
 - O que acontece quando validação e testes falham juntos? As duas falhas são informadas (RN-001-17).
-- O que acontece quando a verificação local é pulada de propósito ou não foi ativada? O push é aceito, e a
-  integração contínua marca a falha depois (RN-001-16, RN-001-17).
+- O que acontece quando a verificação local é pulada de propósito ou não foi ativada? Em outros
+  branches, o push é aceito e a integração contínua marca a falha (RN-001-16, RN-001-17). Na `main`, o
+  repositório remoto recusa o commit que não tem verificação aprovada (RN-001-18).
 - O que acontece com um erro que só aparece no Windows, enviado sem a verificação local? A integração
   contínua não o detecta; ele aparece na próxima verificação local no Windows (RN-001-24).
 - O que acontece quando a verificação local não consegue rodar, por falta de um pré-requisito? O push é
@@ -440,7 +450,6 @@ que os introduzem.
 - Validação no carregamento do jogo, exigida pelo princípio III: entra com a primeira spec em que o jogo
   carrega dados. Aqui, a validação cobre só a integração contínua e a execução local.
 - Testes de simulação com bots e teste de carga: só a pasta é criada; dependem de mecânicas.
-- Bloqueio, no repositório remoto, do push direto na `main`.
 - Geração e publicação de executáveis.
 - Glossário (`specs/glossary.md`).
 
@@ -468,8 +477,9 @@ que os introduzem.
   checagem de referências.
 - O bloqueio de merge depende de uma configuração no GitHub, feita por quem administra o repositório.
   Em repositórios privados, ela pode exigir um plano pago.
-- Decisão de 2026-12-22: o projeto trabalha direto na `main`, então a proteção desse fluxo é a verificação
-  local antes do push. O bloqueio de merge vale para quando houver pull requests.
+- Decisão de 2026-12-22: o projeto continua sem exigir pull requests, mas a `main` remota só aceita commits
+  já verificados, sem isenções. Como a verificação precisa existir antes, um commit novo é enviado primeiro
+  a outro branch e, depois de aprovado, à `main`. A verificação local antecipa as falhas.
 - A verificação manual de 10 minutos da definição de pronto se reduz, nesta spec, a deixar a cena
   inicial rodando sem erros.
 
