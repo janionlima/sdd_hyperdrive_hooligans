@@ -95,25 +95,25 @@ quatro bordas
 
 > **Escreva estes testes PRIMEIRO e confirme que FALHAM antes de implementar**
 
-- [ ] T018 [P] [US1] Escrever testes de RN-002-01, RN-002-02, RN-002-03 e RN-002-04 em `tests/domain/movement_test.gd`: conversão em 8 direções, com zona neutra; opostos se anulam; grupos se combinam sem passar da velocidade, inclusive tecla contra analógico a meio curso; diagonal com a mesma velocidade; limite nas quatro bordas e nos quatro cantos; deslizar pela borda
-- [ ] T019 [P] [US1] Escrever testes de RN-002-01 e RN-002-03 em `tests/systems/player_input_test.gd`, com `Input.parse_input_event` e `flush_buffered_events`: setas, WASD, direcional e analógico; soltar para a nave; desconexão, pelo sinal, zera o controle e mantém o teclado. Liberar as ações ao fim de cada teste
-- [ ] T020 [P] [US1] Escrever testes de RN-002-02 e RN-002-04 em `tests/systems/run_movement_test.gd`: `Run.advance` por 1 segundo, em passos de 1/30, 1/60 e 1/120, dá o mesmo deslocamento; a nave usa velocidade e tamanho do dado recebido
-- [ ] T021 [P] [US1] Escrever teste de RN-002-05 em `tests/systems/play_area_test.gd`: a área visível é a mesma e aparece inteira em janelas 16:9, 16:10 e 21:9; restaurar o tamanho da janela ao final
-- [ ] T022 [P] [US1] Escrever testes de RN-002-26 em `tests/systems/main_test.gd`, com raízes de dados temporárias: dado inválido, JSON malformado, campo desconhecido e referência inexistente não criam a `Run` e mostram arquivo, campo e motivo; os dados do repositório criam a `Run` com a nave e a arma deles
-- [ ] T023 [P] [US1] Escrever testes de RN-002-30 em `tests/systems/palette_test.gd`: magenta e laranja brilhantes pertencem à família reservada; nenhuma cor da paleta usada por nave, ponto da hitbox, tiros e fundo pertence a ela
-- [ ] T024 [P] [US1] Escrever teste de RN-002-31 em `tests/systems/background_test.gd`: o fundo anda sempre para a esquerda, cobre toda a área antes, durante e depois da repetição, e a posição da nave não muda
+- [X] T018 [P] [US1] Escrever testes de RN-002-01, RN-002-02, RN-002-03 e RN-002-04 em `tests/domain/movement_test.gd`: conversão em 8 direções, com zona neutra; opostos se anulam; grupos se combinam sem passar da velocidade, inclusive tecla contra analógico a meio curso; diagonal com a mesma velocidade; limite nas quatro bordas e nos quatro cantos; deslizar pela borda
+- [X] T019 [P] [US1] Escrever testes de RN-002-01 e RN-002-03 em `tests/systems/player_input_test.gd`, com `Input.parse_input_event` e `flush_buffered_events`: setas, WASD, direcional e analógico; soltar para a nave; desconexão, pelo sinal, zera o controle e mantém o teclado. Liberar as ações ao fim de cada teste
+- [X] T020 [P] [US1] Escrever testes de RN-002-02 e RN-002-04 em `tests/systems/run_movement_test.gd`: `Run.advance` por 1 segundo, em passos de 1/30, 1/60 e 1/120, dá o mesmo deslocamento; a nave usa velocidade e tamanho do dado recebido
+- [X] T021 [P] [US1] Escrever teste de RN-002-05 em `tests/systems/play_area_test.gd`: a área visível é a mesma e aparece inteira em janelas 16:9, 16:10 e 21:9; restaurar o tamanho da janela ao final
+- [X] T022 [P] [US1] Escrever testes de RN-002-26 em `tests/systems/main_test.gd`, com raízes de dados temporárias: dado inválido, JSON malformado, campo desconhecido e referência inexistente não criam a `Run` e mostram arquivo, campo e motivo; os dados do repositório criam a `Run` com a nave e a arma deles
+- [X] T023 [P] [US1] Escrever testes de RN-002-30 em `tests/systems/palette_test.gd`: magenta e laranja brilhantes pertencem à família reservada; nenhuma cor da paleta usada por nave, ponto da hitbox, tiros e fundo pertence a ela
+- [X] T024 [P] [US1] Escrever teste de RN-002-31 em `tests/systems/background_test.gd`: o fundo anda sempre para a esquerda, cobre toda a área antes, durante e depois da repetição, e a posição da nave não muda
 
 ### Código da História 1
 
-- [ ] T025 [P] [US1] Implementar direções, combinação e limites em `src/domain/movement.gd` (RN-002-01 a RN-002-04)
-- [ ] T026 [US1] Implementar a leitura dos três grupos de ações e a desconexão em `src/platform/player_input.gd`; remover `src/platform/.gitkeep` (RN-002-01, RN-002-03; depende de T025)
-- [ ] T027 [US1] Implementar a nave, criada a partir do seu dado, em `src/systems/ship.gd` (RN-002-02, RN-002-04; depende de T025)
-- [ ] T028 [US1] Implementar a partida em `src/systems/run.gd`: `advance(delta)` como único ponto que move o tempo, chamado por `_physics_process`, com a entrada injetada (RN-002-02; depende de T027)
-- [ ] T029 [P] [US1] Criar `src/presentation/palette.gd`, com as cores e a definição da família reservada (RN-002-30)
-- [ ] T030 [US1] Implementar o desenho provisório da nave, no tamanho do dado, em `src/presentation/ship_view.gd` (RN-002-04, RN-002-30; depende de T027 e T029)
-- [ ] T031 [US1] Implementar o fundo provisório em `src/presentation/background.gd` (RN-002-30, RN-002-31; depende de T029)
-- [ ] T032 [P] [US1] Implementar a tela com a lista de problemas em `src/presentation/data_error_screen.gd` (RN-002-26)
-- [ ] T033 [US1] Montar a cena em `src/presentation/main.gd` e `src/presentation/main.tscn`: carregar os dados de uma raiz configurável; com problemas, mostrar a tela e registrar cada um no log de erros; sem problemas, criar a partida e suas visões (RN-002-26; depende de T017, T026, T028, T030, T031 e T032)
+- [X] T025 [P] [US1] Implementar direções, combinação e limites em `src/domain/movement.gd` (RN-002-01 a RN-002-04)
+- [X] T026 [US1] Implementar a leitura dos três grupos de ações e a desconexão em `src/platform/player_input.gd`; remover `src/platform/.gitkeep` (RN-002-01, RN-002-03; depende de T025)
+- [X] T027 [US1] Implementar a nave, criada a partir do seu dado, em `src/systems/ship.gd` (RN-002-02, RN-002-04; depende de T025)
+- [X] T028 [US1] Implementar a partida em `src/systems/run.gd`: `advance(delta)` como único ponto que move o tempo, chamado por `_physics_process`, com a entrada injetada (RN-002-02; depende de T027)
+- [X] T029 [P] [US1] Criar `src/presentation/palette.gd`, com as cores e a definição da família reservada (RN-002-30)
+- [X] T030 [US1] Implementar o desenho provisório da nave, no tamanho do dado, em `src/presentation/ship_view.gd` (RN-002-04, RN-002-30; depende de T027 e T029)
+- [X] T031 [US1] Implementar o fundo provisório em `src/presentation/background.gd` (RN-002-30, RN-002-31; depende de T029)
+- [X] T032 [P] [US1] Implementar a tela com a lista de problemas em `src/presentation/data_error_screen.gd` (RN-002-26)
+- [X] T033 [US1] Montar a cena em `src/presentation/main.gd` e `src/presentation/main.tscn`: carregar os dados de uma raiz configurável; com problemas, mostrar a tela e registrar cada um no log de erros; sem problemas, criar a partida e suas visões (RN-002-26; depende de T017, T026, T028, T030, T031 e T032)
 
 **Ponto de verificação**: todos os testes passam, inclusive o da cena principal da spec 001; a etapa `cena`
 passa; a nave é pilotável no jogo
