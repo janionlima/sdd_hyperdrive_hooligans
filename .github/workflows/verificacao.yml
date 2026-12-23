@@ -1,0 +1,51 @@
+# Contrato: specs/001-projeto-base-ci/contracts/ci.md
+name: Verificação
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # O ruleset da main exige este nome: mudar um exige mudar o outro.
+  verificacao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      # barichello/godot-ci:4.7.2
+      image: barichello/godot-ci@sha256:cdcca31e9194fd59a68a63f4b1b9c3981716819c520cd6f7966c5d72ca7246bd
+    steps:
+      - name: baixar o repositório
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: instalar o uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.12"
+
+      - name: preparar o ambiente
+        id: preparar
+        run: uv sync --locked
+
+      # Cada etapa roda mesmo que outra falhe, para que todas as falhas apareçam.
+      - name: ferramentas
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
+        run: uv run python tools/verificar.py ferramentas
+
+      - name: dados
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
+        run: uv run python tools/verificar.py dados
+
+      - name: testes
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
+        run: uv run python tools/verificar.py testes
+
+      - name: cena
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
+        run: uv run python tools/verificar.py cena

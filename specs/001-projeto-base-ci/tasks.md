@@ -154,16 +154,16 @@ apontando o problema
 
 ### Testes da História 4 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T032 [P] [US4] Escrever testes de RN-001-16, RN-001-17, RN-001-19 e RN-001-24 em `tools/tests/test_workflow.py`: gatilhos; job `verificacao` em Linux, com container fixado por digest; um passo por etapa, com o comando de `contracts/cli.md`, que roda mesmo após falha; permissões só de leitura; ações de terceiros fixadas por commit
-- [ ] T033 [P] [US4] Escrever testes de RN-001-18 em `tools/tests/test_ruleset.py`: o ruleset está ativo na `main`, exige a verificação com o mesmo nome do job e o branch atualizado com a `main`, e não tem isenções; e um teste `remoto`, que confirma pela API pública a regra ativa, com essa exigência
-- [ ] T034 [P] [US4] Escrever testes de RN-001-20, RN-001-21 e RN-001-24 em `tools/tests/test_pre_push.py`, com repositórios temporários e um `verificar.py` simulado no commit: ativação com o comando documentado; push válido chega ao remoto; push inválido é impedido, com o motivo; correção sem commit não influencia nem é alterada; apagar branch ou tag não verifica; tag com commit inválido é impedida; vários branches; `GIT_DIR` definida no ambiente não chega ao `verificar.py`; commit sem as ferramentas é impedido
+- [X] T032 [P] [US4] Escrever testes de RN-001-16, RN-001-17, RN-001-19 e RN-001-24 em `tools/tests/test_workflow.py`: gatilhos; job `verificacao` em Linux, com container fixado por digest; um passo por etapa, com o comando de `contracts/cli.md`, que roda mesmo após falha; permissões só de leitura; ações de terceiros fixadas por commit
+- [X] T033 [P] [US4] Escrever testes de RN-001-18 em `tools/tests/test_ruleset.py`: o ruleset está ativo na `main`, exige a verificação com o mesmo nome do job e o branch atualizado com a `main`, e não tem isenções; e um teste `remoto`, que confirma pela API pública a regra ativa, com essa exigência
+- [X] T034 [P] [US4] Escrever testes de RN-001-20, RN-001-21 e RN-001-24 em `tools/tests/test_pre_push.py`, com repositórios temporários e um `verificar.py` simulado no commit: ativação com o comando documentado; push válido chega ao remoto; push inválido é impedido, com o motivo; correção sem commit não influencia nem é alterada; apagar branch ou tag não verifica; tag com commit inválido é impedida; vários branches; `GIT_DIR` definida no ambiente não chega ao `verificar.py`; commit sem as ferramentas é impedido
 
 ### Código da História 4
 
-- [ ] T035 [P] [US4] Criar `.github/workflows/verificacao.yml`, conforme `contracts/ci.md` (RN-001-16, RN-001-17, RN-001-19, RN-001-24)
-- [ ] T036 [P] [US4] Criar `.github/rulesets/main.json`, conforme `contracts/ci.md`, incluindo a exigência de branch atualizado (RN-001-18)
-- [ ] T037 [US4] Implementar `tools/pre_push.py`: lê os commits enviados, exporta cada um com `git archive` para uma pasta temporária e roda ali o `verificar.py` do próprio commit, sem as variáveis do Git que apontam para o repositório (RN-001-20)
-- [ ] T038 [US4] Criar `.githooks/pre-push`, executável, que chama `tools/pre_push.py` e impede o push se o `uv` faltar; depois, ativá-lo neste clone com `git config core.hooksPath .githooks` (RN-001-20, RN-001-21; depende de T037)
+- [X] T035 [P] [US4] Criar `.github/workflows/verificacao.yml`, conforme `contracts/ci.md` (RN-001-16, RN-001-17, RN-001-19, RN-001-24)
+- [X] T036 [P] [US4] Criar `.github/rulesets/main.json`, conforme `contracts/ci.md`, incluindo a exigência de branch atualizado (RN-001-18)
+- [X] T037 [US4] Implementar `tools/pre_push.py`: lê os commits enviados, exporta cada um com `git archive` para uma pasta temporária e roda ali o `verificar.py` do próprio commit, sem as variáveis do Git que apontam para o repositório (RN-001-20)
+- [X] T038 [US4] Criar `.githooks/pre-push`, executável, que chama `tools/pre_push.py` e impede o push se o `uv` faltar; depois, ativá-lo neste clone com `git config core.hooksPath .githooks` (RN-001-20, RN-001-21; depende de T037)
 
 ### Ativação da História 4
 
