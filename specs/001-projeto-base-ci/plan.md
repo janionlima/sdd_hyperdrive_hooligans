@@ -16,7 +16,7 @@ que as sustentam estão em [research.md](./research.md).
 **Linguagens**: GDScript (jogo e testes do jogo); Python 3.12 ou superior (só ferramentas, em `tools/`)
 
 **Dependências**: Godot 4.7.2-stable; gdUnit4 6.2.3, versionado em `addons/`; `jsonschema` 4.26; `uv` com
-versões travadas em `uv.lock`; `pytest` e `PyYAML` só para testar as ferramentas
+versões travadas em `uv.lock`; `pytest`, `pytest-xdist` e `PyYAML` só para testar as ferramentas
 
 **Armazenamento**: arquivos JSON em `data/`
 

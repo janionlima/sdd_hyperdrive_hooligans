@@ -100,6 +100,19 @@ relatório XML.
 - **Alternativa rejeitada**: isentar o administrador. Manteria o push direto sem espera, mas permitiria
   contornar o bloqueio.
 
+## Medições da implementação
+
+**2026-12-23**, com os 112 testes das ferramentas e os 6 do jogo:
+
+| Onde | Tempo |
+| --- | --- |
+| Hook de pre-push no Windows, com exportação e importação do zero | 76 s |
+| As quatro etapas no container Linux local, sem o download da imagem | cerca de 50 s |
+
+- Os testes das ferramentas abrem o Godot várias vezes. Em 4 processos, com `pytest-xdist` e distribuição por
+  `worksteal`, caíram de 75 s para 47 s. Sem ela, os testes lentos ficavam todos no mesmo processo.
+- A sequência de referência do gerador é a mesma no Windows e no container.
+
 ## Fontes
 
 - [Godot 4.7.2](https://github.com/godotengine/godot/releases/tag/4.7.2-stable)
