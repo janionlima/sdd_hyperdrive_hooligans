@@ -187,7 +187,7 @@ apontando o problema
 - [X] T047 Seguir só o `README.md` em um clone novo e confirmar as quatro etapas `OK` em menos de 10 minutos (CS-001-01; depende de T044)
 - [X] T048 Confirmar que todo critério de aceitação de `specs/001-projeto-base-ci/spec.md` tem teste que passa e cita o ID da regra
 - [X] T049 Confirmar que nada em `src/` e `tools/` está fora de `specs/001-projeto-base-ci/spec.md` e que os dados em `data/` são válidos
-- [ ] T050 (pessoa) Deixar a cena `src/presentation/main.tscn` rodando por 10 minutos sem erro
+- [X] T050 (pessoa) Deixar a cena `src/presentation/main.tscn` rodando por 10 minutos sem erro
 - [ ] T051 Atualizar `specs/001-projeto-base-ci/spec.md` com o que mudou durante a implementação
 
 ---

@@ -5,6 +5,7 @@ Contrato: specs/001-projeto-base-ci/contracts/cli.md
 
 import argparse
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -119,6 +120,11 @@ def etapa_cena(raiz: Path) -> bool:
 
     O Godot termina com 0 mesmo com erro de script, por isso o log também é conferido.
     """
+    projeto = (raiz / "project.godot").read_text(encoding="utf-8")
+    if not re.search(r'^run/main_scene="[^"]', projeto, re.MULTILINE):
+        # Rodar assim abriria uma janela de erro do Godot no Windows, mesmo com --headless.
+        print("O projeto não tem cena principal (run/main_scene em project.godot).")
+        return False
     if not importar(raiz):
         return False
     codigo, log = rodar_godot(raiz, "--quit-after", "30")

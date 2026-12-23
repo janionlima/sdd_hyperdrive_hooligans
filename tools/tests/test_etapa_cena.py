@@ -2,6 +2,7 @@
 
 import pytest
 
+import verificar
 from verificar import etapa_cena
 
 PROJETO = 'config_version=5\n[application]\nconfig/name="amostra"\n'
@@ -15,7 +16,7 @@ script = ExtResource("1")
 @pytest.fixture
 def projeto(tmp_path):
     def criar(script, principal="res://m.tscn"):
-        configuracao = PROJETO + (f'run/main_scene="{principal}"\n' if principal else "")
+        configuracao = PROJETO + (f'run/main_scene="{principal}"\n' if principal is not None else "")
         (tmp_path / "project.godot").write_text(configuracao, encoding="utf-8")
         (tmp_path / "m.tscn").write_text(CENA, encoding="utf-8")
         (tmp_path / "m.gd").write_text(script, encoding="utf-8")
@@ -42,6 +43,18 @@ def test_rn_001_01_erro_na_cena_falha(projeto, script, capfd):
     assert "ERROR" in capfd.readouterr().out
 
 
-@pytest.mark.parametrize("principal", [None, "res://nao_existe.tscn"])
-def test_rn_001_01_projeto_sem_cena_principal_falha(projeto, principal):
+def test_rn_001_01_cena_principal_inexistente_falha(projeto):
+    assert not etapa_cena(projeto("extends Node2D\n", "res://nao_existe.tscn"))
+
+
+@pytest.mark.parametrize("principal", [None, ""])
+def test_rn_001_01_projeto_sem_cena_principal_falha_sem_abrir_o_godot(
+    projeto, principal, monkeypatch, capfd
+):
+    # Sem cena principal, o Godot abre uma janela de erro no Windows, mesmo com --headless.
+    def nao_rodar(*_):
+        raise AssertionError("o Godot não deveria ser aberto")
+
+    monkeypatch.setattr(verificar, "rodar_godot", nao_rodar)
     assert not etapa_cena(projeto("extends Node2D\n", principal))
+    assert "cena principal" in capfd.readouterr().out
