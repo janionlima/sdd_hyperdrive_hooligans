@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = ["jsonschema==4.26.*"]
 
 [dependency-groups]
-dev = ["pytest>=9", "pyyaml>=6"]
+dev = ["pytest>=9", "pytest-xdist>=3", "pyyaml>=6"]
 
 [tool.uv]
 package = false
@@ -14,5 +14,5 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tools/tests"]
 pythonpath = ["tools"]
-addopts = "--strict-markers"
+addopts = "--strict-markers -n 4 --dist loadgroup"
 markers = ["remoto: consulta o GitHub; fica fora da etapa 'ferramentas'"]

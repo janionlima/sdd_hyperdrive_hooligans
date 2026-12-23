@@ -39,11 +39,11 @@ cita o ID da regra, que também aparece no próprio teste.
 
 **Objetivo**: ferramentas e configuração comuns
 
-- [ ] T001 Criar `.gitattributes` (LF em todo texto, binários do Godot marcados) e `.gitignore` (`.godot/`, `.venv/`, `reports/`, `__pycache__/`) na raiz
-- [ ] T002 Criar `pyproject.toml` (Python 3.12 ou superior; `jsonschema` 4.26; `pytest` e `PyYAML` para desenvolvimento; marcador `remoto`) e gerar `uv.lock` com `uv lock`
-- [ ] T003 [P] Copiar o gdUnit4 6.2.3, com o arquivo de licença, para `addons/gdUnit4/`
-- [ ] T004 [P] Criar `project.godot` para Godot 4.7, com resolução lógica de 1920×1080 e ainda sem cena principal
-- [ ] T005 [P] Criar `tools/.gdignore`, para o Godot não importar as ferramentas
+- [X] T001 Criar `.gitattributes` (LF em todo texto, binários do Godot marcados) e `.gitignore` (`.godot/`, `.venv/`, `reports/`, `__pycache__/`) na raiz
+- [X] T002 Criar `pyproject.toml` (Python 3.12 ou superior; `jsonschema` 4.26; `pytest` e `PyYAML` para desenvolvimento; marcador `remoto`) e gerar `uv.lock` com `uv lock`
+- [X] T003 [P] Copiar o gdUnit4 6.2.3, com o arquivo de licença, para `addons/gdUnit4/`
+- [X] T004 [P] Criar `project.godot` para Godot 4.7, com resolução lógica de 1920×1080 e ainda sem cena principal
+- [X] T005 [P] Criar `tools/.gdignore`, para o Godot não importar as ferramentas
 
 ---
 
@@ -55,12 +55,12 @@ cita o ID da regra, que também aparece no próprio teste.
 
 ### Testes da Fundação
 
-- [ ] T006 Escrever em `tools/tests/test_verificar.py` testes de RN-001-17 e RN-001-19 para o contrato de `contracts/cli.md`: todas as etapas rodam mesmo que uma falhe; o resumo traz `OK` ou `FALHOU` por etapa; códigos 0, 1 e 2; Godot ausente ou de versão diferente dá 2, mesmo que outra etapa falhe, e não impede a etapa `dados`; saída em UTF-8. Usar etapas simuladas: a etapa `ferramentas` roda estes testes, e chamar as reais criaria um laço
+- [X] T006 Escrever em `tools/tests/test_verificar.py` testes de RN-001-17 e RN-001-19 para o contrato de `contracts/cli.md`: todas as etapas rodam mesmo que uma falhe; o resumo traz `OK` ou `FALHOU` por etapa; códigos 0, 1 e 2; Godot ausente ou de versão diferente dá 2, mesmo que outra etapa falhe, e não impede a etapa `dados`; saída em UTF-8. Usar etapas simuladas: a etapa `ferramentas` roda estes testes, e chamar as reais criaria um laço
 
 ### Código da Fundação
 
-- [ ] T007 Implementar em `tools/verificar.py` a escolha de etapas, a localização do Godot (`GODOT_BIN` ou `PATH`), a checagem da versão 4.7.2, o resumo e os códigos de saída (RN-001-17, RN-001-19)
-- [ ] T008 Acrescentar a `tools/verificar.py` a etapa `ferramentas`, que roda o pytest sem os testes `remoto` (RN-001-19)
+- [X] T007 Implementar em `tools/verificar.py` a escolha de etapas, a localização do Godot (`GODOT_BIN` ou `PATH`), a checagem da versão 4.7.2, o resumo e os códigos de saída (RN-001-17, RN-001-19)
+- [X] T008 Acrescentar a `tools/verificar.py` a etapa `ferramentas`, que roda o pytest sem os testes `remoto` (RN-001-19)
 
 **Ponto de verificação**: `uv run python tools/verificar.py ferramentas` termina em sucesso
 
@@ -76,19 +76,19 @@ cita o ID da regra, que também aparece no próprio teste.
 
 > **Escreva estes testes PRIMEIRO e confirme que FALHAM antes de implementar**
 
-- [ ] T009 [P] [US1] Escrever teste de RN-001-02 em `tools/tests/test_estrutura.py`: todas as pastas da regra existem, e as vazias têm `.gitkeep`
-- [ ] T010 [P] [US1] Escrever teste de RN-001-01 em `tools/tests/test_etapa_cena.py`, com projetos temporários: cena sem erros passa; cena com erro de script falha, embora o Godot termine com 0; projeto sem cena principal falha
-- [ ] T011 [P] [US1] Escrever teste de RN-001-01 em `tests/systems/main_scene_test.gd`: a cena principal configurada carrega e entra na árvore. Até a T031, rodá-lo chamando o gdUnit4 direto
+- [X] T009 [P] [US1] Escrever teste de RN-001-02 em `tools/tests/test_estrutura.py`: todas as pastas da regra existem, e as vazias têm `.gitkeep`
+- [X] T010 [P] [US1] Escrever teste de RN-001-01 em `tools/tests/test_etapa_cena.py`, com projetos temporários: cena sem erros passa; cena com erro de script falha, embora o Godot termine com 0; projeto sem cena principal falha
+- [X] T011 [P] [US1] Escrever teste de RN-001-01 em `tests/systems/main_scene_test.gd`: a cena principal configurada carrega e entra na árvore. Até a T031, rodá-lo chamando o gdUnit4 direto
 
 ### Dados da História 1
 
-- [ ] T012 [P] [US1] Criar `data/enemies/`, `data/weapons/`, `data/upgrades/`, `data/stages/`, `data/achievements/`, `data/schemas/` e `data/collectibles/`, com `.gitkeep` nas que ficam vazias (RN-001-02)
+- [X] T012 [P] [US1] Criar `data/enemies/`, `data/weapons/`, `data/upgrades/`, `data/stages/`, `data/achievements/`, `data/schemas/` e `data/collectibles/`, com `.gitkeep` nas que ficam vazias (RN-001-02)
 
 ### Código da História 1
 
-- [ ] T013 [P] [US1] Criar `src/domain/`, `src/systems/`, `src/behaviors/`, `src/presentation/`, `src/platform/`, `tests/domain/`, `tests/systems/` e `tests/simulation/`, com `.gitkeep` nas que ficam vazias (RN-001-02)
-- [ ] T014 [US1] Criar a cena inicial em `src/presentation/main.tscn` e defini-la como principal em `project.godot` (RN-001-01; depende de T013)
-- [ ] T015 [US1] Acrescentar a `tools/verificar.py` a etapa `cena`: roda o jogo por alguns quadros, sem tela, e falha com linha iniciada por `ERROR` ou `SCRIPT ERROR` (RN-001-01)
+- [X] T013 [P] [US1] Criar `src/domain/`, `src/systems/`, `src/behaviors/`, `src/presentation/`, `src/platform/`, `tests/domain/`, `tests/systems/` e `tests/simulation/`, com `.gitkeep` nas que ficam vazias (RN-001-02)
+- [X] T014 [US1] Criar a cena inicial em `src/presentation/main.tscn` e defini-la como principal em `project.godot` (RN-001-01; depende de T013)
+- [X] T015 [US1] Acrescentar a `tools/verificar.py` a etapa `cena`: roda o jogo por alguns quadros, sem tela, e falha com linha iniciada por `ERROR` ou `SCRIPT ERROR` (RN-001-01)
 
 **Ponto de verificação**: a etapa `cena` passa, o teste da T011 passa no gdUnit4 chamado direto, e o jogo abre no Godot com a cena inicial
 

@@ -54,8 +54,50 @@ def etapa_ferramentas(raiz: Path) -> bool:
     return rodar_python(["-m", "pytest", "-q", "tools/tests", "-m", "not remoto"], raiz) == 0
 
 
+def rodar_godot(raiz: Path, *argumentos: str) -> tuple[int, str]:
+    """Roda o Godot sem tela e devolve o código de saída e o log."""
+    comando = [localizar_godot(), "--headless", "--path", str(raiz), *argumentos]
+    try:
+        processo = subprocess.run(
+            comando,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            timeout=LIMITE_SEGUNDOS,
+        )
+    except subprocess.TimeoutExpired as erro:
+        log = (erro.stdout or b"").decode("utf-8", "replace")
+        return 1, f"{log}\nO Godot não terminou em {LIMITE_SEGUNDOS} s."
+    return processo.returncode, processo.stdout.decode("utf-8", "replace")
+
+
+def importar(raiz: Path) -> bool:
+    """Gera a pasta .godot, que um clone novo não tem."""
+    codigo, log = rodar_godot(raiz, "--import")
+    if codigo != 0:
+        print(log)
+        print(f"A importação do projeto terminou com código {codigo}.")
+    return codigo == 0
+
+
+def etapa_cena(raiz: Path) -> bool:
+    """Roda a cena inicial por alguns quadros (RN-001-01).
+
+    O Godot termina com 0 mesmo com erro de script, por isso o log também é conferido.
+    """
+    if not importar(raiz):
+        return False
+    codigo, log = rodar_godot(raiz, "--quit-after", "30")
+    print(log)
+    erros = [linha for linha in log.splitlines() if linha.startswith(("ERROR", "SCRIPT ERROR"))]
+    if codigo != 0 or erros:
+        print(f"A cena inicial terminou com código {codigo} e {len(erros)} erro(s) no log.")
+    return codigo == 0 and not erros
+
+
 ETAPAS: dict[str, Etapa] = {
     "ferramentas": Etapa(etapa_ferramentas),
+    "cena": Etapa(etapa_cena),
 }
 
 
