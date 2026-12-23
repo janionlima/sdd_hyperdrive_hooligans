@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Colecionável",
+  "x-pasta": "collectibles",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "raridade", "valor"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "raridade": { "type": "string", "enum": ["comum", "raro"] },
+    "valor": { "type": "integer", "minimum": 1 }
+  }
+}

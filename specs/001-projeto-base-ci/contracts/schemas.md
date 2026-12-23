@@ -7,6 +7,8 @@ schema malformado (RN-001-07).
    máximo um schema.
 2. A raiz é um objeto com `id` obrigatório.
 3. Todo objeto, em qualquer nível, declara `"additionalProperties": false` (RN-001-22).
+   Pelo mesmo motivo, todo campo declara o tipo (`type`, `enum`, `const`, `$ref` ou alternativas) e toda
+   lista declara `items`: sem isso, um objeto com campos desconhecidos passaria.
 4. `x-referencia` marca um campo de texto como referência e diz a pasta do tipo apontado, como `"stages"`.
    A pasta precisa ter schema. Valores `null` permitidos pelo schema não são conferidos.
 

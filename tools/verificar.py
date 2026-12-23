@@ -54,6 +54,15 @@ def etapa_ferramentas(raiz: Path) -> bool:
     return rodar_python(["-m", "pytest", "-q", "tools/tests", "-m", "not remoto"], raiz) == 0
 
 
+def etapa_dados(raiz: Path) -> bool:
+    """Validação de data/ (RN-001-03 a 10, 22, 25)."""
+    validador = Path(__file__).resolve().with_name("validar_dados.py")
+    codigo = rodar_python([str(validador), "--raiz", str(raiz)], raiz)
+    if codigo == 2:
+        raise NaoVerificavel("a validação dos dados não pôde rodar")
+    return codigo == 0
+
+
 def rodar_godot(raiz: Path, *argumentos: str) -> tuple[int, str]:
     """Roda o Godot sem tela e devolve o código de saída e o log."""
     comando = [localizar_godot(), "--headless", "--path", str(raiz), *argumentos]
@@ -97,6 +106,7 @@ def etapa_cena(raiz: Path) -> bool:
 
 ETAPAS: dict[str, Etapa] = {
     "ferramentas": Etapa(etapa_ferramentas),
+    "dados": Etapa(etapa_dados, usa_godot=False),
     "cena": Etapa(etapa_cena),
 }
 

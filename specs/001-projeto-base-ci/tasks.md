@@ -103,24 +103,24 @@ apontando o problema
 
 ### Testes da História 2 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T016 [P] [US2] Escrever testes de RN-001-07 em `tools/tests/test_schemas.py`: schema com JSON malformado, inválido no draft 2020-12, sem `x-pasta`, com `x-pasta` repetida, sem `id` obrigatório, com objeto sem `additionalProperties: false` em qualquer nível e com `x-referencia` para pasta sem schema
-- [ ] T017 [P] [US2] Escrever testes de RN-001-03, RN-001-04, RN-001-06 e RN-001-22 em `tools/tests/test_itens.py`: dois tipos e subpasta com total conferido; campo ausente; campo desconhecido na raiz e aninhado; JSON malformado, chave repetida, `NaN`, arquivo solto em `data/` e pasta sem schema
-- [ ] T018 [P] [US2] Escrever testes de RN-001-08 e RN-001-25 em `tools/tests/test_identificadores.py`: `id` repetido em subpastas; nome diferente do `id`, inclusive só em maiúsculas; arquivo com lista de itens
-- [ ] T019 [P] [US2] Escrever testes de RN-001-05 em `tools/tests/test_referencias.py`: referência existente passa; inexistente falha, citando arquivo, campo e valor; `null` permitido não é conferido; item inválido por outro motivo ainda conta como existente
-- [ ] T020 [P] [US2] Escrever testes de RN-001-09, RN-001-10 e RN-001-19 em `tools/tests/test_relato.py`: três problemas em uma execução, em ordem estável e no formato de `contracts/cli.md`; códigos 0, 1 e 2; o `data/` do repositório tem ao menos um item e é válido; a etapa `dados` de `tools/verificar.py` passa com dados válidos e falha com inválidos
+- [X] T016 [P] [US2] Escrever testes de RN-001-07 em `tools/tests/test_schemas.py`: schema com JSON malformado, inválido no draft 2020-12, sem `x-pasta`, com `x-pasta` repetida, sem `id` obrigatório, com objeto sem `additionalProperties: false` em qualquer nível e com `x-referencia` para pasta sem schema
+- [X] T017 [P] [US2] Escrever testes de RN-001-03, RN-001-04, RN-001-06 e RN-001-22 em `tools/tests/test_itens.py`: dois tipos e subpasta com total conferido; campo ausente; campo desconhecido na raiz e aninhado; JSON malformado, chave repetida, `NaN`, arquivo solto em `data/` e pasta sem schema
+- [X] T018 [P] [US2] Escrever testes de RN-001-08 e RN-001-25 em `tools/tests/test_identificadores.py`: `id` repetido em subpastas; nome diferente do `id`, inclusive só em maiúsculas; arquivo com lista de itens
+- [X] T019 [P] [US2] Escrever testes de RN-001-05 em `tools/tests/test_referencias.py`: referência existente passa; inexistente falha, citando arquivo, campo e valor; `null` permitido não é conferido; item inválido por outro motivo ainda conta como existente
+- [X] T020 [P] [US2] Escrever testes de RN-001-09, RN-001-10 e RN-001-19 em `tools/tests/test_relato.py`: três problemas em uma execução, em ordem estável e no formato de `contracts/cli.md`; códigos 0, 1 e 2; o `data/` do repositório tem ao menos um item e é válido; a etapa `dados` de `tools/verificar.py` passa com dados válidos e falha com inválidos
 
 ### Dados da História 2
 
-- [ ] T021 [US2] Criar `data/schemas/collectible.json`, com os campos definidos em data-model.md: `Colecionável.id`, `Colecionável.raridade` e `Colecionável.valor`, seguindo `contracts/schemas.md` (RN-001-10)
-- [ ] T022 [US2] Criar `data/collectibles/hyperdrive_cell.json`, com os valores do GDD (RN-001-10; depende de T021)
+- [X] T021 [US2] Criar `data/schemas/collectible.json`, com os campos definidos em data-model.md: `Colecionável.id`, `Colecionável.raridade` e `Colecionável.valor`, seguindo `contracts/schemas.md` (RN-001-10)
+- [X] T022 [US2] Criar `data/collectibles/hyperdrive_cell.json`, com os valores do GDD (RN-001-10; depende de T021)
 
 ### Código da História 2
 
-- [ ] T023 [US2] Implementar em `tools/validar_dados.py` a leitura dos schemas e a checagem das convenções (RN-001-07)
-- [ ] T024 [US2] Implementar em `tools/validar_dados.py` a leitura dos itens, com arquivos ilegíveis, tipo sem schema, nomes e identificadores (RN-001-03, RN-001-06, RN-001-08, RN-001-25; depende de T023)
-- [ ] T025 [US2] Implementar em `tools/validar_dados.py` a validação contra o schema e as referências, com `x-referencia` (RN-001-04, RN-001-05, RN-001-22; depende de T024)
-- [ ] T026 [US2] Implementar em `tools/validar_dados.py` a linha de comando e o relato, com os campos do Problema definidos em data-model.md: `Problema.arquivo`, `Problema.campo` e `Problema.motivo` (RN-001-09; depende de T025)
-- [ ] T027 [US2] Acrescentar a etapa `dados` a `tools/verificar.py` (RN-001-19; depende de T026)
+- [X] T023 [US2] Implementar em `tools/validar_dados.py` a leitura dos schemas e a checagem das convenções (RN-001-07)
+- [X] T024 [US2] Implementar em `tools/validar_dados.py` a leitura dos itens, com arquivos ilegíveis, tipo sem schema, nomes e identificadores (RN-001-03, RN-001-06, RN-001-08, RN-001-25; depende de T023)
+- [X] T025 [US2] Implementar em `tools/validar_dados.py` a validação contra o schema e as referências, com `x-referencia` (RN-001-04, RN-001-05, RN-001-22; depende de T024)
+- [X] T026 [US2] Implementar em `tools/validar_dados.py` a linha de comando e o relato, com os campos do Problema definidos em data-model.md: `Problema.arquivo`, `Problema.campo` e `Problema.motivo` (RN-001-09; depende de T025)
+- [X] T027 [US2] Acrescentar a etapa `dados` a `tools/verificar.py` (RN-001-19; depende de T026)
 
 **Ponto de verificação**: a etapa `dados` passa no repositório, e todas as amostras inválidas são recusadas
 
