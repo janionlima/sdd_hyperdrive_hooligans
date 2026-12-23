@@ -1,0 +1,21 @@
+Spec 001 — Projeto base e integração contínua (Etapa 0 do roadmap em
+docs/gdd.md, seções "Arquitetura técnica" e "Qualidade").
+
+Objetivo: ter o esqueleto do jogo e um pipeline que impeça código ou dado
+inválido de entrar no repositório, antes de qualquer mecânica.
+
+Deve cobrir:
+- Projeto Godot vazio que abre e roda uma cena inicial.
+- Estrutura de pastas do GDD: src/domain, src/systems, src/behaviors,
+  src/presentation, src/platform, data/schemas, data/<tipos>, tests/domain,
+  tests/systems, tests/simulation.
+- Validação de dados: todo JSON em data/ é checado contra seu schema; um
+  arquivo inválido ou uma referência inexistente faz a verificação falhar.
+- Testes de domínio rodando sem abrir o editor (modo headless).
+- Um exemplo mínimo de cada tipo para provar o pipeline: um schema com um
+  dado válido e um teste de domínio simples (ex.: gerador aleatório com
+  seed que repete a mesma sequência para a mesma seed — princípio VI).
+- Integração contínua no GitHub que roda validação de dados e testes de
+  domínio a cada push e pull request, bloqueando o merge se falhar.
+
+Fora de escopo: mecânicas de jogo, arte, Steam.
