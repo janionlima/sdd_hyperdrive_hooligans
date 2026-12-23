@@ -1,0 +1,38 @@
+Spec 002 — Nave do jogador e pool de projéteis (Etapa 1 do roadmap em
+docs/gdd.md; base: seções "Sistemas centrais", "Modelo de dados",
+"Arquitetura técnica" e "Direção de arte e áudio").
+
+Objetivo: o jogador controla a nave numa tela de rolagem lateral e a arma
+principal dispara sozinha, com proj\u00e9teis reaproveitados por pool, sem
+inimigos ainda. É a primeira fatia jogável do núcleo.
+
+Deve cobrir:
+- Movimento livre da nave em 8 direções, por teclado e controle, limitado
+  às bordas da tela; velocidade definida no dado da nave.
+- Casco: valor máximo no dado da nave (base 100). Ao receber dano, o casco
+  diminui e a nave fica invulnerável por um tempo definido no dado (base
+  1 s), com feedback visual de piscar.
+- Hitbox menor que o sprite (estilo shmup clássico), mostrada como um ponto
+  brilhante no centro da nave.
+- Casco chegando a zero emite um sinal de nave destruída; o que acontece
+  depois (fim de run, Reator de Emergência) fica para specs futuras.
+- Arma inicial com tiro automático para a direita: dano, cadência e número
+  de projéteis vêm do dado da arma, por nível (só o nível 1 é usado agora).
+- Pool de projéteis: projéteis são reaproveitados, nunca criados e
+  destruídos a cada disparo; saem do pool ao deixar a tela.
+- Dados novos com schema: nave, arma e tipo de projétil, validados pelo
+  pipeline da spec 001.
+- Uma fonte de dano de teste (ex.: comando de depuração) para exercitar o
+  casco e a invulnerabilidade sem inimigos.
+- Arte provisória com formas geométricas; tiros do jogador
+  semitransparentes, conforme o GDD.
+
+Regras de domínio que precisam de testes sem engine: cálculo de dano no
+casco (sem passar de zero nem do máximo), janela de invulnerabilidade,
+limitação às bordas e temporização da cadência.
+
+Requisito de desempenho: o pool sustenta 1.000 projéteis ativos a 60 fps
+no Steam Deck (teste de carga automatizado ou cena de estresse).
+
+Fora de escopo: inimigos, colisão com inimigos, XP, upgrades, habilidade
+especial, Reator de Emergência, fim de run, áudio e arte final.
