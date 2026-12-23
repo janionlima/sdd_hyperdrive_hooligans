@@ -1,0 +1,13 @@
+{
+  "id": "nave_inicial",
+  "nome": "Nave inicial",
+  "velocidade": 620,
+  "casco_max": 100,
+  "invulnerabilidade_s": 1,
+  "tamanho": {
+    "largura": 110,
+    "altura": 64
+  },
+  "hitbox_raio": 7,
+  "arma_inicial": "laser_pulsante"
+}

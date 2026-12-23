@@ -5,6 +5,7 @@ Convenções dos schemas: specs/001-projeto-base-ci/contracts/schemas.md
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import defaultdict
@@ -63,9 +64,17 @@ def ler_json(caminho: Path) -> Any:
     def constante(nome: str) -> None:
         raise ValueError(f"valor não permitido em JSON: {nome}")
 
+    def decimal(texto: str) -> float:
+        valor = float(texto)
+        if math.isinf(valor):
+            raise ValueError(f"número grande demais: {texto}")
+        return valor
+
     try:
         texto = caminho.read_text(encoding="utf-8")
-        return json.loads(texto, object_pairs_hook=sem_repeticao, parse_constant=constante)
+        return json.loads(
+            texto, object_pairs_hook=sem_repeticao, parse_constant=constante, parse_float=decimal
+        )
     except UnicodeDecodeError as erro:
         raise ValueError("o arquivo não está em UTF-8") from erro
     except json.JSONDecodeError as erro:

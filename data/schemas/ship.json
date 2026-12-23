@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nave",
+  "x-pasta": "ships",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "nome",
+    "velocidade",
+    "casco_max",
+    "invulnerabilidade_s",
+    "tamanho",
+    "hitbox_raio",
+    "arma_inicial"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "velocidade": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "casco_max": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "invulnerabilidade_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "tamanho": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "largura",
+        "altura"
+      ],
+      "properties": {
+        "largura": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "altura": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "hitbox_raio": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "arma_inicial": {
+      "type": "string",
+      "x-referencia": "weapons"
+    }
+  }
+}

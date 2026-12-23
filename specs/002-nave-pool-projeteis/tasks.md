@@ -43,7 +43,7 @@ cita o ID da regra, que também aparece no próprio teste.
 
 **Objetivo**: configuração do projeto usada por todas as histórias
 
-- [ ] T001 Em `project.godot`, declarar `window/stretch/aspect="keep"` e as ações de entrada de `contracts/eventos.md` (`key_*`, `dpad_*`, `stick_*` com zona neutra, `debug_damage`), e confirmar que `uv run python tools/verificar.py` continua passando (RN-002-01, RN-002-05)
+- [X] T001 Em `project.godot`, declarar `window/stretch/aspect="keep"` e as ações de entrada de `contracts/eventos.md` (`key_*`, `dpad_*`, `stick_*` com zona neutra, `debug_damage`), e confirmar que `uv run python tools/verificar.py` continua passando (RN-002-01, RN-002-05)
 
 ---
 
@@ -56,28 +56,28 @@ RN-002-25 e a RN-002-26 na US1; ficam aqui porque todas as histórias dependem d
 
 ### Testes da Fundação
 
-- [ ] T002 Criar `tests/fixtures/paridade_validacao.json`, com todos os casos mínimos de `contracts/validacao.md`: arquivos de `data/` como texto e os problemas esperados, por arquivo e campo (RN-002-26)
-- [ ] T003 Escrever teste de RN-002-26 em `tools/tests/test_paridade.py`: `validar_dados.py` aponta exatamente os arquivos e campos esperados em cada caso (depende de T002)
-- [ ] T004 [P] Escrever testes de RN-002-25 em `tools/tests/test_dados_nave.py`, com os schemas reais copiados para uma pasta temporária: dados válidos passam; arma inexistente, projétil inexistente, arma sem nível e casco máximo zero geram os quatro problemas em uma execução; cada restrição de `data-model.md` recusa um valor fora dela
-- [ ] T005 [P] Escrever testes de RN-002-26 em `tests/domain/strict_json_test.gd`: aceita JSON válido, com escapes e aninhamento; recusa cada caso de D4 em `research.md`, com linha e coluna
-- [ ] T006 [P] Escrever testes de RN-002-26 em `tests/domain/schema_validator_test.gd`: cada palavra-chave de `contracts/validacao.md` aceita e recusa um valor; palavra-chave desconhecida é problema; os três schemas do repositório só usam as aceitas
-- [ ] T007 Escrever testes de RN-002-26 em `tests/domain/data_catalog_test.gd`: todos os casos de `tests/fixtures/paridade_validacao.json` geram os arquivos e campos esperados; dados válidos são encontrados por tipo e `id` (depende de T002)
-- [ ] T008 [P] Escrever testes de RN-002-26 em `tests/systems/data_files_test.gd`: lê schemas e itens das pastas pedidas, inclusive subpastas, a partir de uma raiz informada; arquivo ilegível vira problema; os dados do repositório carregam sem problemas
+- [X] T002 Criar `tests/fixtures/paridade_validacao.json`, com todos os casos mínimos de `contracts/validacao.md`: arquivos de `data/` como texto e os problemas esperados, por arquivo e campo (RN-002-26)
+- [X] T003 Escrever teste de RN-002-26 em `tools/tests/test_paridade.py`: `validar_dados.py` aponta exatamente os arquivos e campos esperados em cada caso (depende de T002)
+- [X] T004 [P] Escrever testes de RN-002-25 em `tools/tests/test_dados_nave.py`, com os schemas reais copiados para uma pasta temporária: dados válidos passam; arma inexistente, projétil inexistente, arma sem nível e casco máximo zero geram os quatro problemas em uma execução; cada restrição de `data-model.md` recusa um valor fora dela
+- [X] T005 [P] Escrever testes de RN-002-26 em `tests/domain/strict_json_test.gd`: aceita JSON válido, com escapes e aninhamento; recusa cada caso de D4 em `research.md`, com linha e coluna
+- [X] T006 [P] Escrever testes de RN-002-26 em `tests/domain/schema_validator_test.gd`: cada palavra-chave de `contracts/validacao.md` aceita e recusa um valor; palavra-chave desconhecida é problema; os três schemas do repositório só usam as aceitas
+- [X] T007 Escrever testes de RN-002-26 em `tests/domain/data_catalog_test.gd`: todos os casos de `tests/fixtures/paridade_validacao.json` geram os arquivos e campos esperados; dados válidos são encontrados por tipo e `id` (depende de T002)
+- [X] T008 [P] Escrever testes de RN-002-26 em `tests/systems/data_files_test.gd`: lê schemas e itens das pastas pedidas, inclusive subpastas, a partir de uma raiz informada; arquivo ilegível vira problema; os dados do repositório carregam sem problemas
 
 ### Dados da Fundação
 
-- [ ] T009 [P] Criar `data/schemas/projectile.json`, com os campos definidos em data-model.md: `Tipo de projétil.id`, `Tipo de projétil.velocidade` e `Tipo de projétil.raio` (RN-002-25)
-- [ ] T010 [P] Criar `data/schemas/weapon.json`, com os campos definidos em data-model.md: `Arma.id`, `Arma.projetil`, `Arma.espacamento`, `Arma.niveis`, `Arma.niveis[].dano`, `Arma.niveis[].cadencia_s` e `Arma.niveis[].projeteis` (RN-002-25)
-- [ ] T011 [P] Criar `data/schemas/ship.json`, com os campos definidos em data-model.md: `Nave.id`, `Nave.nome`, `Nave.velocidade`, `Nave.casco_max`, `Nave.invulnerabilidade_s`, `Nave.tamanho`, `Nave.hitbox_raio` e `Nave.arma_inicial` (RN-002-25)
-- [ ] T012 Criar `data/projectiles/pulso_laser.json`, `data/weapons/laser_pulsante.json` (só o nível 1) e `data/ships/nave_inicial.json`, com os valores do GDD quando ele os define; remover `data/weapons/.gitkeep` (RN-002-25; depende de T009, T010 e T011)
+- [X] T009 [P] Criar `data/schemas/projectile.json`, com os campos definidos em data-model.md: `Tipo de projétil.id`, `Tipo de projétil.velocidade` e `Tipo de projétil.raio` (RN-002-25)
+- [X] T010 [P] Criar `data/schemas/weapon.json`, com os campos definidos em data-model.md: `Arma.id`, `Arma.projetil`, `Arma.espacamento`, `Arma.niveis`, `Arma.niveis[].dano`, `Arma.niveis[].cadencia_s` e `Arma.niveis[].projeteis` (RN-002-25)
+- [X] T011 [P] Criar `data/schemas/ship.json`, com os campos definidos em data-model.md: `Nave.id`, `Nave.nome`, `Nave.velocidade`, `Nave.casco_max`, `Nave.invulnerabilidade_s`, `Nave.tamanho`, `Nave.hitbox_raio` e `Nave.arma_inicial` (RN-002-25)
+- [X] T012 Criar `data/projectiles/pulso_laser.json`, `data/weapons/laser_pulsante.json` (só o nível 1) e `data/ships/nave_inicial.json`, com os valores do GDD quando ele os define; remover `data/weapons/.gitkeep` (RN-002-25; depende de T009, T010 e T011)
 
 ### Código da Fundação
 
-- [ ] T013 [P] Em `tools/validar_dados.py`, recusar número que vira infinito, como `1e999` (RN-002-26; corrige a RN-001-06)
-- [ ] T014 [P] Implementar o leitor estrito em `src/domain/data/strict_json.gd` (RN-002-26)
-- [ ] T015 [P] Implementar em `src/domain/data/schema_validator.gd` o subconjunto de JSON Schema de `contracts/validacao.md`, incluindo as convenções dos schemas (RN-002-26)
-- [ ] T016 Implementar em `src/domain/data/data_catalog.gd` a validação dos textos recebidos: nomes, `id` repetido, tipo sem schema, conteúdo e referências, com todos os problemas de uma vez; e a busca por tipo e `id` (RN-002-26; depende de T014 e T015)
-- [ ] T017 Implementar em `src/systems/data_files.gd` a leitura das pastas e a entrega dos textos ao catálogo; remover `src/systems/.gitkeep` (RN-002-26; depende de T016)
+- [X] T013 [P] Em `tools/validar_dados.py`, recusar número que vira infinito, como `1e999` (RN-002-26; corrige a RN-001-06)
+- [X] T014 [P] Implementar o leitor estrito em `src/domain/data/strict_json.gd` (RN-002-26)
+- [X] T015 [P] Implementar em `src/domain/data/schema_validator.gd` o subconjunto de JSON Schema de `contracts/validacao.md`, incluindo as convenções dos schemas (RN-002-26)
+- [X] T016 Implementar em `src/domain/data/data_catalog.gd` a validação dos textos recebidos: nomes, `id` repetido, tipo sem schema, conteúdo e referências, com todos os problemas de uma vez; e a busca por tipo e `id` (RN-002-26; depende de T014 e T015)
+- [X] T017 Implementar em `src/systems/data_files.gd` a leitura das pastas e a entrega dos textos ao catálogo; remover `src/systems/.gitkeep` (RN-002-26; depende de T016)
 
 **Ponto de verificação**: as etapas `ferramentas`, `dados` e `testes` passam; as duas validações concordam em
 todos os casos de paridade

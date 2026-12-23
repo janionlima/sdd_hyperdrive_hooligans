@@ -1,0 +1,12 @@
+{
+  "id": "laser_pulsante",
+  "projetil": "pulso_laser",
+  "espacamento": 24,
+  "niveis": [
+    {
+      "dano": 8,
+      "cadencia_s": 0.6,
+      "projeteis": 1
+    }
+  ]
+}

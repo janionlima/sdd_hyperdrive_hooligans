@@ -1,0 +1,499 @@
+{
+ "descricao": "Casos lidos pelo pytest e pelo gdUnit4 (contracts/validacao.md da spec 002). Cada caso acrescenta ou troca arquivos da base; problemas são pares [arquivo, campo].",
+ "base": {
+  "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"weapons\"}, \"tamanho\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"dano\"], \"properties\": {\"dano\": {\"type\": \"number\"}}}}}}",
+  "data/schemas/weapon.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"weapons\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}}}",
+  "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}",
+  "data/weapons/laser.json": "{\"id\": \"laser\"}"
+ },
+ "casos": [
+  {
+   "nome": "dado válido",
+   "arquivos": {},
+   "problemas": []
+  },
+  {
+   "nome": "inteiro escrito com casa decimal zero",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1.5,\"motores\":2.0,\"arma\":\"laser\"}"
+   },
+   "problemas": []
+  },
+  {
+   "nome": "campo ausente",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.vida"
+    ]
+   ]
+  },
+  {
+   "nome": "campo desconhecido",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}], \"raridde\": 1}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.raridde"
+    ]
+   ]
+  },
+  {
+   "nome": "campo desconhecido aninhado",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 1, \"peso\": 2}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.tamanho.peso"
+    ]
+   ]
+  },
+  {
+   "nome": "campo ausente dentro de lista",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}, {}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.niveis[1].dano"
+    ]
+   ]
+  },
+  {
+   "nome": "tipo errado",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": \"10\", \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.vida"
+    ]
+   ]
+  },
+  {
+   "nome": "booleano não é número",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": true, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.vida"
+    ]
+   ]
+  },
+  {
+   "nome": "valor fora do enum",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"media\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.classe"
+    ]
+   ]
+  },
+  {
+   "nome": "texto vazio",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.nome"
+    ]
+   ]
+  },
+  {
+   "nome": "abaixo do mínimo",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 0, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.motores"
+    ]
+   ]
+  },
+  {
+   "nome": "igual ao mínimo exclusivo",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 0, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.vida"
+    ]
+   ]
+  },
+  {
+   "nome": "fração em campo inteiro",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 1.5, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.motores"
+    ]
+   ]
+  },
+  {
+   "nome": "lista vazia",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": []}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.niveis"
+    ]
+   ]
+  },
+  {
+   "nome": "referência inexistente",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"nada\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.arma"
+    ]
+   ]
+  },
+  {
+   "nome": "vários problemas de uma vez",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": -1, \"motores\": 0, \"arma\": \"nada\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     "$.vida"
+    ],
+    [
+     "data/ships/nave.json",
+     "$.motores"
+    ],
+    [
+     "data/ships/nave.json",
+     "$.arma"
+    ]
+   ]
+  },
+  {
+   "nome": "nome do arquivo diferente do id",
+   "arquivos": {
+    "data/weapons/Laser2.json": "{\"id\": \"laser2\"}"
+   },
+   "problemas": [
+    [
+     "data/weapons/Laser2.json",
+     "$.id"
+    ]
+   ]
+  },
+  {
+   "nome": "id fora do padrão",
+   "arquivos": {
+    "data/weapons/Laser2.json": "{\"id\": \"Laser2\"}"
+   },
+   "problemas": [
+    [
+     "data/weapons/Laser2.json",
+     "$.id"
+    ]
+   ]
+  },
+  {
+   "nome": "id repetido em subpasta",
+   "arquivos": {
+    "data/weapons/sub/laser.json": "{\"id\": \"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/weapons/laser.json",
+     "$.id"
+    ],
+    [
+     "data/weapons/sub/laser.json",
+     "$.id"
+    ]
+   ]
+  },
+  {
+   "nome": "conteúdo que não é objeto",
+   "arquivos": {
+    "data/ships/nave.json": "[{\"id\": \"nave\", \"nome\": \"Nave\", \"classe\": \"leve\", \"vida\": 10, \"motores\": 2, \"arma\": \"laser\", \"tamanho\": {\"largura\": 4}, \"niveis\": [{\"dano\": 1}]}]"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "chave repetida",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1,\"vida\":2,\"arma\":\"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "vírgula sobrando em objeto",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1,\"arma\":\"laser\",}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "vírgula sobrando em lista",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1,\"arma\":\"laser\",\"niveis\":[{\"dano\":1},]}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "zero à esquerda",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":01,\"arma\":\"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "ponto sem casas decimais",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1.,\"arma\":\"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "NaN",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":NaN,\"arma\":\"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "número infinito",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1e999,\"arma\":\"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "quebra de linha dentro de texto",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"nome\":\"a\nb\",\"vida\":1,\"arma\":\"laser\"}"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "texto depois do fim",
+   "arquivos": {
+    "data/ships/nave.json": "{\"id\":\"nave\",\"vida\":1,\"arma\":\"laser\"} x"
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "arquivo vazio",
+   "arquivos": {
+    "data/ships/nave.json": ""
+   },
+   "problemas": [
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "schema com JSON malformado",
+   "arquivos": {
+    "data/schemas/ship.json": "{"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     ""
+    ],
+    [
+     "data/ships/nave.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "schema com tipo inexistente",
+   "arquivos": {
+    "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"type\": \"numero\", \"exclusiveMinimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"weapons\"}, \"tamanho\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"dano\"], \"properties\": {\"dano\": {\"type\": \"number\"}}}}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     "$.properties.vida.type"
+    ]
+   ]
+  },
+  {
+   "nome": "schema com objeto aberto",
+   "arquivos": {
+    "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"weapons\"}, \"tamanho\": {\"type\": \"object\", \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"dano\"], \"properties\": {\"dano\": {\"type\": \"number\"}}}}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     "$.properties.tamanho"
+    ]
+   ]
+  },
+  {
+   "nome": "schema com campo sem tipo",
+   "arquivos": {
+    "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"minimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"weapons\"}, \"tamanho\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"dano\"], \"properties\": {\"dano\": {\"type\": \"number\"}}}}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     "$.properties.vida"
+    ]
+   ]
+  },
+  {
+   "nome": "schema com lista sem itens declarados",
+   "arquivos": {
+    "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"weapons\"}, \"tamanho\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     "$.properties.niveis"
+    ]
+   ]
+  },
+  {
+   "nome": "schema sem id obrigatório",
+   "arquivos": {
+    "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"weapons\"}, \"tamanho\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"dano\"], \"properties\": {\"dano\": {\"type\": \"number\"}}}}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     "$.required"
+    ]
+   ]
+  },
+  {
+   "nome": "schema que referencia pasta sem schema",
+   "arquivos": {
+    "data/schemas/ship.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"ships\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"vida\", \"arma\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}, \"nome\": {\"type\": \"string\", \"minLength\": 1}, \"classe\": {\"enum\": [\"leve\", \"pesada\"]}, \"vida\": {\"type\": \"number\", \"exclusiveMinimum\": 0}, \"motores\": {\"type\": \"integer\", \"minimum\": 1}, \"arma\": {\"type\": \"string\", \"x-referencia\": \"nada\"}, \"tamanho\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"largura\"], \"properties\": {\"largura\": {\"type\": \"number\"}}}, \"niveis\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"dano\"], \"properties\": {\"dano\": {\"type\": \"number\"}}}}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/ship.json",
+     "$.properties.arma.x-referencia"
+    ]
+   ]
+  },
+  {
+   "nome": "tipo sem schema",
+   "arquivos": {
+    "data/bosses/chefe.json": "{\"id\": \"chefe\"}"
+   },
+   "problemas": [
+    [
+     "data/bosses/chefe.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "arquivo fora das pastas de tipo",
+   "arquivos": {
+    "data/solto.json": "{\"id\": \"solto\"}"
+   },
+   "problemas": [
+    [
+     "data/solto.json",
+     ""
+    ]
+   ]
+  },
+  {
+   "nome": "dois schemas para a mesma pasta",
+   "arquivos": {
+    "data/schemas/weapon2.json": "{\"$schema\": \"https://json-schema.org/draft/2020-12/schema\", \"x-pasta\": \"weapons\", \"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\"], \"properties\": {\"id\": {\"type\": \"string\", \"pattern\": \"^[a-z][a-z0-9_]*$\"}}}"
+   },
+   "problemas": [
+    [
+     "data/schemas/weapon.json",
+     "$.x-pasta"
+    ],
+    [
+     "data/schemas/weapon2.json",
+     "$.x-pasta"
+    ]
+   ]
+  }
+ ]
+}
