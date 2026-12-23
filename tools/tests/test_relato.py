@@ -42,10 +42,10 @@ def test_rn_001_09_sem_pasta_data_nao_da_para_verificar(tmp_path):
     assert rodar(tmp_path)[0] == 2
 
 
-def test_rn_001_10_repositorio_tem_ao_menos_um_dado_valido():
-    resultado = validar_dados.validar(RAIZ)
-    assert resultado.conferidos >= 1
-    assert resultado.problemas == []
+def test_rn_001_10_repositorio_tem_ao_menos_um_schema_e_um_dado():
+    # Se são válidos, quem diz é a etapa `dados`: um dado inválido deve aparecer só nela (RN-001-17).
+    assert validar_dados.validar(RAIZ).conferidos >= 1
+    assert list((RAIZ / "data" / "schemas").glob("*.json"))
 
 
 def test_rn_001_19_etapa_dados_reflete_a_validacao(dados):

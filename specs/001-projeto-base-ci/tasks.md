@@ -107,7 +107,7 @@ apontando o problema
 - [X] T017 [P] [US2] Escrever testes de RN-001-03, RN-001-04, RN-001-06 e RN-001-22 em `tools/tests/test_itens.py`: dois tipos e subpasta com total conferido; campo ausente; campo desconhecido na raiz e aninhado; JSON malformado, chave repetida, `NaN`, arquivo solto em `data/` e pasta sem schema
 - [X] T018 [P] [US2] Escrever testes de RN-001-08 e RN-001-25 em `tools/tests/test_identificadores.py`: `id` repetido em subpastas; nome diferente do `id`, inclusive só em maiúsculas; arquivo com lista de itens
 - [X] T019 [P] [US2] Escrever testes de RN-001-05 em `tools/tests/test_referencias.py`: referência existente passa; inexistente falha, citando arquivo, campo e valor; `null` permitido não é conferido; item inválido por outro motivo ainda conta como existente
-- [X] T020 [P] [US2] Escrever testes de RN-001-09, RN-001-10 e RN-001-19 em `tools/tests/test_relato.py`: três problemas em uma execução, em ordem estável e no formato de `contracts/cli.md`; códigos 0, 1 e 2; o `data/` do repositório tem ao menos um item e é válido; a etapa `dados` de `tools/verificar.py` passa com dados válidos e falha com inválidos
+- [X] T020 [P] [US2] Escrever testes de RN-001-09, RN-001-10 e RN-001-19 em `tools/tests/test_relato.py`: três problemas em uma execução, em ordem estável e no formato de `contracts/cli.md`; códigos 0, 1 e 2; o `data/` do repositório tem ao menos um schema e um item (a validade fica com a etapa `dados`, para que só ela aponte um dado inválido); a etapa `dados` de `tools/verificar.py` passa com dados válidos e falha com inválidos
 
 ### Dados da História 2
 
@@ -169,8 +169,8 @@ apontando o problema
 
 - [X] T039 [US4] (pessoa) Autorizar o push da `main` com `.github/workflows/verificacao.yml` e confirmar que `verificacao` passa no GitHub (RN-001-16, RN-001-24)
 - [X] T040 [US4] Medir o tempo dessa execução e o do hook no push da T039, e registrá-los em `specs/001-projeto-base-ci/research.md`; acima de 5 minutos no GitHub, propor a imagem enxuta do plano; se o hook passar muito de 1 minuto, propor como reduzi-lo (CS-001-03; depende de T039)
-- [ ] T041 [US4] (pessoa) Importar `.github/rulesets/main.json` em Settings → Rules → Rulesets (RN-001-18; depende de T039)
-- [ ] T042 [US4] Rodar `uv run pytest tools/tests -m remoto` e confirmar a regra ativa, com `tools/tests/test_ruleset.py` (RN-001-18; depende de T041)
+- [X] T041 [US4] (pessoa) Importar `.github/rulesets/main.json` em Settings → Rules → Rulesets (RN-001-18; depende de T039)
+- [X] T042 [US4] Rodar `uv run pytest tools/tests -m remoto` e confirmar a regra ativa, com `tools/tests/test_ruleset.py` (RN-001-18; depende de T041)
 - [ ] T043 [US4] (pessoa) Executar os cenários 3 a 7 de `specs/001-projeto-base-ci/quickstart.md`, com pull request de teste, e apagar o branch ao final (RN-001-16 a RN-001-20; depende de T042)
 
 **Ponto de verificação**: a `main` remota recusa commits sem verificação aprovada
