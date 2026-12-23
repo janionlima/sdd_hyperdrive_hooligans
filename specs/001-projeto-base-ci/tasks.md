@@ -171,7 +171,7 @@ apontando o problema
 - [X] T040 [US4] Medir o tempo dessa execução e o do hook no push da T039, e registrá-los em `specs/001-projeto-base-ci/research.md`; acima de 5 minutos no GitHub, propor a imagem enxuta do plano; se o hook passar muito de 1 minuto, propor como reduzi-lo (CS-001-03; depende de T039)
 - [X] T041 [US4] (pessoa) Importar `.github/rulesets/main.json` em Settings → Rules → Rulesets (RN-001-18; depende de T039)
 - [X] T042 [US4] Rodar `uv run pytest tools/tests -m remoto` e confirmar a regra ativa, com `tools/tests/test_ruleset.py` (RN-001-18; depende de T041)
-- [ ] T043 [US4] (pessoa) Executar os cenários 3 a 7 de `specs/001-projeto-base-ci/quickstart.md`, com pull request de teste, e apagar o branch ao final (RN-001-16 a RN-001-20; depende de T042)
+- [X] T043 [US4] (pessoa) Executar os cenários 3 a 7 de `specs/001-projeto-base-ci/quickstart.md`, com pull request de teste, e apagar o branch ao final (RN-001-16 a RN-001-20; depende de T042)
 
 **Ponto de verificação**: a `main` remota recusa commits sem verificação aprovada
 
@@ -188,7 +188,7 @@ apontando o problema
 - [X] T048 Confirmar que todo critério de aceitação de `specs/001-projeto-base-ci/spec.md` tem teste que passa e cita o ID da regra
 - [X] T049 Confirmar que nada em `src/` e `tools/` está fora de `specs/001-projeto-base-ci/spec.md` e que os dados em `data/` são válidos
 - [X] T050 (pessoa) Deixar a cena `src/presentation/main.tscn` rodando por 10 minutos sem erro
-- [ ] T051 Atualizar `specs/001-projeto-base-ci/spec.md` com o que mudou durante a implementação
+- [X] T051 Atualizar `specs/001-projeto-base-ci/spec.md` com o que mudou durante a implementação
 
 ---
 

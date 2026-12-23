@@ -5,7 +5,7 @@
 **Criada em**: 2026-12-22
 
 **Status**: Aprovada em 2026-12-22 (RN-001-18 revisada na mesma data, com o plano;
-RN-001-20 revisada em 2026-12-23, após a análise)
+RN-001-20 revisada em 2026-12-23, após a análise; atualizada na mesma data, ao fim da implementação)
 
 **Entrada**: Descrição do usuário: "Spec 001 — Projeto base e integração contínua (Etapa 0 do roadmap em docs/gdd.md, seções 'Arquitetura técnica' e 'Qualidade'). Objetivo: ter o esqueleto do jogo e um pipeline que impeça código ou dado inválido de entrar no repositório, antes de qualquer mecânica."
 
@@ -493,6 +493,14 @@ que os introduzem.
   a outro branch e, depois de aprovado, à `main`. A verificação local antecipa as falhas.
 - A verificação manual de 10 minutos da definição de pronto se reduz, nesta spec, a deixar a cena
   inicial rodando sem erros.
+
+## Mudanças durante a Implementação
+
+- **RN-001-07 e RN-001-22**: um schema também é malformado quando deixa um campo sem tipo ou uma lista sem a
+  descrição dos seus itens. Sem isso, um campo desconhecido poderia passar dentro deles.
+- **RN-001-10 e RN-001-17**: a validade dos dados do repositório é conferida só pela etapa de dados, para que um
+  dado inválido apareça apenas nela.
+- **RN-001-13**: uma execução em que todos os testes são pulados conta como execução sem testes e falha.
 
 ## Questões em Aberto *(obrigatório)*
 
