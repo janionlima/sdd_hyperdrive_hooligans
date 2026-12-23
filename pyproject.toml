@@ -14,5 +14,5 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tools/tests"]
 pythonpath = ["tools"]
-addopts = "--strict-markers -n 4 --dist loadgroup"
+addopts = "--strict-markers -n 4 --dist worksteal"
 markers = ["remoto: consulta o GitHub; fica fora da etapa 'ferramentas'"]

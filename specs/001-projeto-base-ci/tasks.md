@@ -134,13 +134,13 @@ apontando o problema
 
 ### Testes da História 3 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T028 [P] [US3] Escrever testes de RN-001-14, RN-001-15 e RN-001-23 em `tests/domain/seeded_rng_test.gd`: 100 valores iguais com a seed 12345 e diferentes com a 54321; sorteios de outros geradores, inclusive o global, não interferem; sequência igual aos valores de referência, obtidos antes direto do Godot 4.7.2; extremos do intervalo incluídos
-- [ ] T029 [P] [US3] Escrever testes de RN-001-11, RN-001-12 e RN-001-13 em `tools/tests/test_etapa_testes.py`, com projetos temporários: teste que passa; teste que falha, com o nome no relato; nenhum teste; arquivo que não compila. Importar o projeto uma só vez e copiá-lo para cada caso
+- [X] T028 [P] [US3] Escrever testes de RN-001-14, RN-001-15 e RN-001-23 em `tests/domain/seeded_rng_test.gd`: 100 valores iguais com a seed 12345 e diferentes com a 54321; sorteios de outros geradores, inclusive o global, não interferem; sequência igual aos valores de referência, obtidos antes direto do Godot 4.7.2; extremos do intervalo incluídos
+- [X] T029 [P] [US3] Escrever testes de RN-001-11, RN-001-12 e RN-001-13 em `tools/tests/test_etapa_testes.py`, com projetos temporários: teste que passa; teste que falha, com o nome no relato; nenhum teste; arquivo que não compila. Importar o projeto uma só vez e copiá-lo para cada caso
 
 ### Código da História 3
 
-- [ ] T030 [P] [US3] Implementar `SeededRng` em `src/domain/seeded_rng.gd`, herdando de `RefCounted`, com a seed na criação e `Gerador.next_int(from, to)` como definido em data-model.md (RN-001-14, RN-001-15, RN-001-23)
-- [ ] T031 [US3] Acrescentar a `tools/verificar.py` a etapa `testes`: importa o projeto, roda o gdUnit4 em `tests/` sem tela e só passa com código 0 e ao menos um teste no relatório XML (RN-001-11, RN-001-12, RN-001-13)
+- [X] T030 [P] [US3] Implementar `SeededRng` em `src/domain/seeded_rng.gd`, herdando de `RefCounted`, com a seed na criação e `Gerador.next_int(from, to)` como definido em data-model.md (RN-001-14, RN-001-15, RN-001-23)
+- [X] T031 [US3] Acrescentar a `tools/verificar.py` a etapa `testes`: importa o projeto, roda o gdUnit4 em `tests/` sem tela e só passa com código 0 e ao menos um teste no relatório XML (RN-001-11, RN-001-12, RN-001-13)
 
 **Ponto de verificação**: `uv run python tools/verificar.py` passa nas quatro etapas, no Windows
 

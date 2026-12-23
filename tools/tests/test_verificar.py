@@ -96,6 +96,14 @@ def test_rn_001_19_godot_inadequado_da_2_e_nao_impede_as_demais(
     assert saida.splitlines()[-2:] == ["testes: FALHOU", "dados: OK"]
 
 
+def test_rn_001_19_so_a_etapa_dados_dispensa_o_godot():
+    assert [n for n, e in verificar.ETAPAS.items() if not e.usa_godot] == ["dados"]
+
+
+def test_rn_001_19_etapas_na_ordem_do_contrato():
+    assert list(verificar.ETAPAS) == ["ferramentas", "dados", "testes", "cena"]
+
+
 def test_rn_001_19_etapa_desconhecida_e_uso_incorreto(capsys):
     with pytest.raises(SystemExit) as saida:
         verificar.main(["inexistente"], {"a": etapa([], "a")})

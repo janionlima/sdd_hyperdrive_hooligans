@@ -8,6 +8,7 @@ import os
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
@@ -89,6 +90,30 @@ def importar(raiz: Path) -> bool:
     return codigo == 0
 
 
+def etapa_testes(raiz: Path) -> bool:
+    """Testes do jogo no gdUnit4, sem editor nem tela (RN-001-11 a 13).
+
+    Sem testes, o gdUnit4 termina com 0 e não gera relatório; por isso os testes são contados.
+    """
+    relatorios = raiz / "reports"
+    shutil.rmtree(relatorios, ignore_errors=True)
+    relatorios.mkdir()
+    (relatorios / ".gdignore").touch()  # o Godot não deve importar os relatórios
+    if not importar(raiz):
+        return False
+    codigo, log = rodar_godot(
+        raiz, "-s", "res://addons/gdUnit4/bin/GdUnitCmdTool.gd", "-a", "res://tests",
+        "--ignoreHeadlessMode",
+    )  # fmt: skip
+    print(log)
+    rodados = 0
+    for relatorio in relatorios.rglob("results.xml"):
+        total = ET.parse(relatorio).getroot()
+        rodados += int(total.get("tests", 0)) - int(total.get("skipped", 0))
+    print(f"Testes rodados: {rodados}. Código do gdUnit4: {codigo}.")
+    return codigo == 0 and rodados > 0
+
+
 def etapa_cena(raiz: Path) -> bool:
     """Roda a cena inicial por alguns quadros (RN-001-01).
 
@@ -107,6 +132,7 @@ def etapa_cena(raiz: Path) -> bool:
 ETAPAS: dict[str, Etapa] = {
     "ferramentas": Etapa(etapa_ferramentas),
     "dados": Etapa(etapa_dados, usa_godot=False),
+    "testes": Etapa(etapa_testes),
     "cena": Etapa(etapa_cena),
 }
 
