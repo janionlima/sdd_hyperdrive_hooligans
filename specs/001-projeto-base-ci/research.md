@@ -64,7 +64,7 @@ relatório XML.
 - **Testado localmente**: Godot 4.7.2 presente; `uv` instala o Python 3.12 e roda a validação em cerca de
   10 s; importação do projeto em 31 s; verificações completas em cerca de 35 s. O Godot avisa que falta
   `libfontconfig.so.1`; o aviso é inofensivo em modo headless e não começa com `ERROR`.
-- **Em aberto**: tempo de download da imagem nos executores do GitHub.
+- **Medido no GitHub**: a imagem fica pronta em 56 s; ver "Medições da implementação".
 
 ## D6. O código de saída do Godot não basta
 
@@ -108,7 +108,11 @@ relatório XML.
 | --- | --- |
 | Hook de pre-push no Windows, com exportação e importação do zero | 76 s |
 | As quatro etapas no container Linux local, sem o download da imagem | cerca de 50 s |
+| Primeira execução no GitHub, do início ao fim | 95 s, sendo 56 s da imagem e 27 s das quatro etapas |
+| Clone novo no Windows, seguindo o `README.md`, com o cache do `uv` já preenchido | 78 s |
 
+- A meta de 5 minutos no GitHub (CS-001-03) foi cumprida com folga, então a imagem enxuta não é necessária.
+- O hook passa um pouco da meta de cerca de 1 minuto. No push da T039, levou 78 s.
 - Os testes das ferramentas abrem o Godot várias vezes. Em 4 processos, com `pytest-xdist` e distribuição por
   `worksteal`, caíram de 75 s para 47 s. Sem ela, os testes lentos ficavam todos no mesmo processo.
 - A sequência de referência do gerador é a mesma no Windows e no container.

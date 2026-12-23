@@ -167,8 +167,8 @@ apontando o problema
 
 ### Ativação da História 4
 
-- [ ] T039 [US4] (pessoa) Autorizar o push da `main` com `.github/workflows/verificacao.yml` e confirmar que `verificacao` passa no GitHub (RN-001-16, RN-001-24)
-- [ ] T040 [US4] Medir o tempo dessa execução e o do hook no push da T039, e registrá-los em `specs/001-projeto-base-ci/research.md`; acima de 5 minutos no GitHub, propor a imagem enxuta do plano; se o hook passar muito de 1 minuto, propor como reduzi-lo (CS-001-03; depende de T039)
+- [X] T039 [US4] (pessoa) Autorizar o push da `main` com `.github/workflows/verificacao.yml` e confirmar que `verificacao` passa no GitHub (RN-001-16, RN-001-24)
+- [X] T040 [US4] Medir o tempo dessa execução e o do hook no push da T039, e registrá-los em `specs/001-projeto-base-ci/research.md`; acima de 5 minutos no GitHub, propor a imagem enxuta do plano; se o hook passar muito de 1 minuto, propor como reduzi-lo (CS-001-03; depende de T039)
 - [ ] T041 [US4] (pessoa) Importar `.github/rulesets/main.json` em Settings → Rules → Rulesets (RN-001-18; depende de T039)
 - [ ] T042 [US4] Rodar `uv run pytest tools/tests -m remoto` e confirmar a regra ativa, com `tools/tests/test_ruleset.py` (RN-001-18; depende de T041)
 - [ ] T043 [US4] (pessoa) Executar os cenários 3 a 7 de `specs/001-projeto-base-ci/quickstart.md`, com pull request de teste, e apagar o branch ao final (RN-001-16 a RN-001-20; depende de T042)
@@ -183,8 +183,8 @@ apontando o problema
 
 - [X] T044 [P] Criar `README.md` com pré-requisitos, preparação do clone, ativação do hook e fluxo de envio à `main` (CS-001-01, RN-001-21)
 - [X] T045 [P] Atualizar `CLAUDE.md`: estado atual, comandos de verificação, como rodar um único teste em gdUnit4 e em pytest, fluxo de envio e a escolha do gdUnit4
-- [ ] T046 Rodar `uv run python tools/verificar.py` dez vezes no mesmo commit e confirmar resultados iguais (CS-001-04)
-- [ ] T047 Seguir só o `README.md` em um clone novo e confirmar as quatro etapas `OK` em menos de 10 minutos (CS-001-01; depende de T044)
+- [X] T046 Rodar `uv run python tools/verificar.py` dez vezes no mesmo commit e confirmar resultados iguais (CS-001-04)
+- [X] T047 Seguir só o `README.md` em um clone novo e confirmar as quatro etapas `OK` em menos de 10 minutos (CS-001-01; depende de T044)
 - [X] T048 Confirmar que todo critério de aceitação de `specs/001-projeto-base-ci/spec.md` tem teste que passa e cita o ID da regra
 - [X] T049 Confirmar que nada em `src/` e `tools/` está fora de `specs/001-projeto-base-ci/spec.md` e que os dados em `data/` são válidos
 - [ ] T050 (pessoa) Deixar a cena `src/presentation/main.tscn` rodando por 10 minutos sem erro
