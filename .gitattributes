@@ -1,0 +1,14 @@
+# LF em todo texto, em qualquer sistema: o hook e o container dependem disso.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.res binary
+*.scn binary

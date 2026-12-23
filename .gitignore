@@ -1,0 +1,17 @@
+# Godot
+.godot/
+*.tmp
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Relatórios de teste
+reports/
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

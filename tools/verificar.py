@@ -1,0 +1,94 @@
+"""Roda as verificações do projeto: as mesmas à mão, no hook de pre-push e na integração contínua.
+
+Contrato: specs/001-projeto-base-ci/contracts/cli.md
+"""
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+from collections.abc import Callable
+from pathlib import Path
+from typing import NamedTuple
+
+RAIZ = Path(__file__).resolve().parent.parent
+VERSAO_GODOT = "4.7.2"
+LIMITE_SEGUNDOS = 300
+
+
+class NaoVerificavel(Exception):
+    """A etapa não pôde rodar; é diferente de ter rodado e falhado."""
+
+
+class Etapa(NamedTuple):
+    executar: Callable[[Path], bool]
+    usa_godot: bool = True
+
+
+def localizar_godot() -> str:
+    """Devolve o executável do Godot, só se for da versão exigida."""
+    exigida = f"é preciso o Godot {VERSAO_GODOT}-stable, em GODOT_BIN ou no PATH"
+    godot = os.environ.get("GODOT_BIN") or shutil.which("godot")
+    if not godot:
+        raise NaoVerificavel(f"Godot não encontrado: {exigida}")
+    try:
+        resposta = subprocess.run(
+            [godot, "--version"], capture_output=True, stdin=subprocess.DEVNULL, timeout=60
+        )
+    except (OSError, subprocess.TimeoutExpired) as erro:
+        raise NaoVerificavel(f"Godot não pôde ser executado ({erro}): {exigida}") from erro
+    versao = resposta.stdout.decode("utf-8", "replace").strip()
+    if not versao.startswith(f"{VERSAO_GODOT}.stable"):
+        raise NaoVerificavel(f"versão errada ({versao or 'desconhecida'}): {exigida}")
+    return godot
+
+
+def rodar_python(argumentos: list[str], raiz: Path) -> int:
+    ambiente = os.environ | {"PYTHONUTF8": "1"}
+    return subprocess.run([sys.executable, *argumentos], cwd=raiz, env=ambiente).returncode
+
+
+def etapa_ferramentas(raiz: Path) -> bool:
+    """Testes das ferramentas, sem os que consultam o GitHub."""
+    return rodar_python(["-m", "pytest", "-q", "tools/tests", "-m", "not remoto"], raiz) == 0
+
+
+ETAPAS: dict[str, Etapa] = {
+    "ferramentas": Etapa(etapa_ferramentas),
+}
+
+
+def main(argumentos: list[str] | None = None, etapas: dict[str, Etapa] = ETAPAS) -> int:
+    for fluxo in (sys.stdout, sys.stderr):
+        fluxo.reconfigure(encoding="utf-8")
+    leitor = argparse.ArgumentParser(description="Roda a verificação do projeto.")
+    leitor.add_argument("etapa", nargs="?", choices=list(etapas), help="padrão: todas")
+    escolhida = leitor.parse_args(argumentos).etapa
+
+    codigo = 0
+    resumo = []
+    for nome in [escolhida] if escolhida else etapas:
+        print(f"== {nome} ==", flush=True)
+        passou = False
+        try:
+            if etapas[nome].usa_godot:
+                localizar_godot()
+            passou = etapas[nome].executar(RAIZ)
+            if not passou:
+                codigo = max(codigo, 1)
+        except NaoVerificavel as motivo:
+            print(f"Não foi possível verificar: {motivo}")
+            codigo = 2
+        except Exception as erro:
+            print(f"Erro inesperado: {type(erro).__name__}: {erro}")
+            codigo = max(codigo, 1)
+        resumo.append(f"{nome}: {'OK' if passou else 'FALHOU'}")
+
+    print("\n== resumo ==")
+    print("\n".join(resumo), flush=True)
+    return codigo
+
+
+if __name__ == "__main__":
+    sys.exit(main())

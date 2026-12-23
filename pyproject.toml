@@ -1,0 +1,18 @@
+[project]
+name = "hyperdrive-hooligans-ferramentas"
+version = "0.0.0"
+description = "Ferramentas de verificação do Hyperdrive Hooligans"
+requires-python = ">=3.12"
+dependencies = ["jsonschema==4.26.*"]
+
+[dependency-groups]
+dev = ["pytest>=9", "pyyaml>=6"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tools/tests"]
+pythonpath = ["tools"]
+addopts = "--strict-markers"
+markers = ["remoto: consulta o GitHub; fica fora da etapa 'ferramentas'"]
