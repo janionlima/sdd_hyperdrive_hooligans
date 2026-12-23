@@ -14,7 +14,8 @@
 ## Ruleset `.github/rulesets/main.json`
 
 - **Alvo**: `main`, com aplicação ativa.
-- **Regra**: a verificação `verificacao` precisa ter passado (RN-001-18).
+- **Regra**: a verificação `verificacao` precisa ter passado, com o branch do pull request atualizado com a
+  `main` (`strict_required_status_checks_policy: true`) (RN-001-18).
 - **Isenções**: nenhuma, nem para administradores.
 - **Aplicação**: importação manual, uma vez, em Settings → Rules → Rulesets, só depois de a primeira
   verificação passar na `main`.
@@ -41,8 +42,12 @@ Se a verificação falhar, corrija, commite e repita o primeiro comando.
 | Alguma falha | push impedido, com o motivo (RN-001-20) |
 | Falta `uv`, Godot ou a versão certa | push impedido, com o motivo |
 | Commit anterior a esta feature, sem as ferramentas | push impedido, com o motivo |
-| Push que só apaga um branch | segue, sem verificar |
+| Push que só apaga branches ou tags | segue, sem verificar |
+| Push de tag | verifica o commit apontado |
 | Vários branches no mesmo push | verifica cada commit distinto |
 
 Confere o último commit de cada branch enviado, como a integração contínua, e não cada commit
 intermediário.
+
+O `verificar.py` roda sem as variáveis do Git que apontam para o repositório (as listadas por
+`git rev-parse --local-env-vars`, como `GIT_DIR`), para que os testes não ajam sobre o repositório real.

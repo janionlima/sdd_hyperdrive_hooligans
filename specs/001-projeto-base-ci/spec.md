@@ -4,7 +4,8 @@
 
 **Criada em**: 2026-12-22
 
-**Status**: Aprovada em 2026-12-22 (RN-001-18 revisada na mesma data, com o plano)
+**Status**: Aprovada em 2026-12-22 (RN-001-18 revisada na mesma data, com o plano;
+RN-001-20 revisada em 2026-12-23, após a análise)
 
 **Entrada**: Descrição do usuário: "Spec 001 — Projeto base e integração contínua (Etapa 0 do roadmap em docs/gdd.md, seções 'Arquitetura técnica' e 'Qualidade'). Objetivo: ter o esqueleto do jogo e um pipeline que impeça código ou dado inválido de entrar no repositório, antes de qualquer mecânica."
 
@@ -147,7 +148,8 @@ merge ficar bloqueado; corrigir o dado e ver o merge ser liberado.
   comandos.
 - **RN-001-20**: Em um clone com a verificação local ativada, todo push DEVE antes rodar a validação de
   dados e os testes automatizados sobre o conteúdo do commit enviado, e DEVE ser impedido se algum
-  falhar. Alterações sem commit não influenciam o resultado nem são modificadas.
+  falhar. Alterações sem commit não influenciam o resultado nem são modificadas. Um push de tag verifica o
+  commit apontado; um push que só apaga branches ou tags não envia conteúdo e segue sem verificação.
 - **RN-001-21**: A verificação local DEVE ser ativada por um único comando documentado, uma vez por clone.
 
 ## Critérios de Aceitação *(obrigatório)*
@@ -395,6 +397,15 @@ E um commit com um dado inválido, corrigido na pasta mas ainda sem commit
 Quando se tenta fazer o push
 Então o push é impedido
 E a correção sem commit continua intacta na pasta
+```
+
+**RN-001-20** (US4) — Tags são verificadas e exclusões seguem
+
+```
+Dado um clone com a verificação local ativada
+Quando se tenta enviar uma tag que aponta para um commit com um dado inválido
+Então o push é impedido
+E um push que só apaga um branch ou uma tag segue sem verificação
 ```
 
 **RN-001-21** (US4) — A ativação é feita uma vez por clone

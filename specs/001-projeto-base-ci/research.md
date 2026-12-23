@@ -93,7 +93,8 @@ relatório XML.
 - O repositório é público, então rulesets estão disponíveis no plano gratuito. Hoje a `main` não tem
   nenhuma regra ativa (consulta à API pública).
 - **Decisão**: ruleset versionado em `.github/rulesets/main.json`, importado pela interface do GitHub, que
-  exige a verificação `verificacao`, sem nenhuma isenção.
+  exige a verificação `verificacao` e o branch atualizado com a `main`, sem nenhuma isenção. Sem a segunda
+  exigência, dois pull requests aprovados em separado poderiam gerar juntos uma `main` nunca verificada.
 - **Consequência**: pela documentação do GitHub, o commit precisa ter a verificação aprovada antes de chegar
   ao branch protegido. Um commit novo vai primeiro a outro branch; aprovado, o mesmo commit vai à `main`.
 - **Alternativa rejeitada**: isentar o administrador. Manteria o push direto sem espera, mas permitiria
