@@ -5,7 +5,7 @@
   "niveis": [
     {
       "dano": 8,
-      "cadencia_s": 0.6,
+      "cadencia_s": 0.4,
       "projeteis": 1
     }
   ]

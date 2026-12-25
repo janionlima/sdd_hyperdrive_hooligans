@@ -249,8 +249,8 @@ Todo conteúdo do jogo é um arquivo JSON validado por schema no carregamento e 
   "id": "laser_pulsante",
   "nivel_max": 8,
   "niveis": [
-    { "dano": 8, "cadencia_s": 0.6, "projeteis": 1 },
-    { "dano": 10, "cadencia_s": 0.55, "projeteis": 1 }
+    { "dano": 8, "cadencia_s": 0.4, "projeteis": 1 },
+    { "dano": 10, "cadencia_s": 0.37, "projeteis": 1 }
   ],
   "evolucao": { "requer_passivo": "cristal_foco", "vira": "laser_supernova" }
 }
