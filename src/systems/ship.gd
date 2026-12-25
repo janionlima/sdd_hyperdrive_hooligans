@@ -14,3 +14,8 @@ func _init(data: Dictionary) -> void:
 ## Move a nave sem que o desenho saia de [param area] (RN-002-02, RN-002-04).
 func move(direction: Vector2i, delta: float, area: Rect2) -> void:
 	position = Movement.keep_inside(position + Movement.displacement(direction, speed, delta), size, area)
+
+
+## De onde saem os disparos (RN-002-15).
+func front() -> Vector2:
+	return position + Vector2(size.x / 2.0, 0)

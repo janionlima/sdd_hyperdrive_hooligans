@@ -128,21 +128,21 @@ passa; a nave é pilotável no jogo
 
 ### Testes da História 2 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T034 [P] [US2] Escrever testes de RN-002-15 e RN-002-16 em `tests/domain/fire_timer_test.gd`: primeiro disparo imediato; 41 disparos em 10,1 s com intervalo de 0,25 s, em passos de 1/30, 1/60 e 1/120; 101 disparos com intervalo menor que um quadro; atraso devolvido para cada disparo
-- [ ] T035 [P] [US2] Escrever testes de RN-002-18 em `tests/domain/shot_pattern_test.gd`: alturas para 1, 2 e 3 projéteis; espaçamento zero
-- [ ] T036 [P] [US2] Escrever testes de RN-002-17 e RN-002-19 em `tests/systems/projectile_system_test.gd`: linha reta, 900 unidades em 1 segundo com os três tamanhos de passo; o projétil leva o dano recebido; nasce avançado pelo atraso
-- [ ] T037 [P] [US2] Escrever testes de RN-002-15 a RN-002-19 em `tests/systems/run_firing_test.gd`: dispara sem comando, da frente da nave, com a arma do dado da nave; usa só o nível 1 de uma arma com dois níveis; três projéteis juntos e paralelos; mover a nave não desvia o projétil
-- [ ] T038 [P] [US2] Escrever testes de RN-002-29 e RN-002-30 em `tests/systems/projectile_view_test.gd`: transparência entre visível e opaca; cor fora da família reservada; quantidade, posição e raio desenhados iguais aos do sistema
+- [X] T034 [P] [US2] Escrever testes de RN-002-15 e RN-002-16 em `tests/domain/fire_timer_test.gd`: primeiro disparo imediato; 41 disparos em 10,1 s com intervalo de 0,25 s, em passos de 1/30, 1/60 e 1/120; 101 disparos com intervalo menor que um quadro; atraso devolvido para cada disparo
+- [X] T035 [P] [US2] Escrever testes de RN-002-18 em `tests/domain/shot_pattern_test.gd`: alturas para 1, 2 e 3 projéteis; espaçamento zero
+- [X] T036 [P] [US2] Escrever testes de RN-002-17 e RN-002-19 em `tests/systems/projectile_system_test.gd`: linha reta, 900 unidades em 1 segundo com os três tamanhos de passo; o projétil leva o dano recebido; nasce avançado pelo atraso
+- [X] T037 [P] [US2] Escrever testes de RN-002-15 a RN-002-19 em `tests/systems/run_firing_test.gd`: dispara sem comando, da frente da nave, com a arma do dado da nave; usa só o nível 1 de uma arma com dois níveis; três projéteis juntos e paralelos; mover a nave não desvia o projétil
+- [X] T038 [P] [US2] Escrever testes de RN-002-29 e RN-002-30 em `tests/systems/projectile_view_test.gd`: transparência entre visível e opaca; cor fora da família reservada; quantidade, posição e raio desenhados iguais aos do sistema
 
 ### Código da História 2
 
-- [ ] T039 [P] [US2] Implementar a cadência em `src/domain/fire_timer.gd`, com a tolerância de D7 em `research.md` (RN-002-15, RN-002-16)
-- [ ] T040 [P] [US2] Implementar as alturas do disparo em `src/domain/shot_pattern.gd` (RN-002-18)
-- [ ] T041 [P] [US2] Implementar em `src/systems/projectile_system.gd` as listas compactas, `spawn`, `advance` e o sinal `updated`; por ora, cada disparo acrescenta um projétil (RN-002-17, RN-002-19)
-- [ ] T042 [US2] Implementar a arma, no nível 1 do seu dado, em `src/systems/weapon.gd` (RN-002-15 a RN-002-18; depende de T039, T040 e T041)
-- [ ] T043 [US2] Avançar projéteis e arma em `src/systems/run.gd`, na ordem definida no plano (RN-002-15 a RN-002-19; depende de T042)
-- [ ] T044 [US2] Implementar o desenho em `MultiMesh`, atualizado pelo sinal `updated`, em `src/presentation/projectile_view.gd` (RN-002-29, RN-002-30; depende de T041)
-- [ ] T045 [US2] Ligar a visão dos projéteis em `src/presentation/main.gd` (RN-002-29; depende de T043 e T044)
+- [X] T039 [P] [US2] Implementar a cadência em `src/domain/fire_timer.gd`, com a tolerância de D7 em `research.md` (RN-002-15, RN-002-16)
+- [X] T040 [P] [US2] Implementar as alturas do disparo em `src/domain/shot_pattern.gd` (RN-002-18)
+- [X] T041 [P] [US2] Implementar em `src/systems/projectile_system.gd` as listas compactas, `spawn`, `advance` e o sinal `updated`; por ora, cada disparo acrescenta um projétil (RN-002-17, RN-002-19)
+- [X] T042 [US2] Implementar a arma, no nível 1 do seu dado, em `src/systems/weapon.gd` (RN-002-15 a RN-002-18; depende de T039, T040 e T041)
+- [X] T043 [US2] Avançar projéteis e arma em `src/systems/run.gd`, na ordem definida no plano (RN-002-15 a RN-002-19; depende de T042)
+- [X] T044 [US2] Implementar o desenho em `MultiMesh`, atualizado pelo sinal `updated`, em `src/presentation/projectile_view.gd` (RN-002-29, RN-002-30; depende de T041)
+- [X] T045 [US2] Ligar a visão dos projéteis em `src/presentation/main.gd` (RN-002-29; depende de T043 e T044)
 
 **Ponto de verificação**: nave e tiro funcionam juntos. Até a US4, os projéteis que saem da tela não são
 reaproveitados

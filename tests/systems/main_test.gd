@@ -56,7 +56,7 @@ func test_rn_002_26_dados_validos_comecam_a_partida() -> void:
 	assert_object(main.run).is_not_null()
 	var ship: Dictionary = JSON.parse_string(ship_text())
 	assert_float(main.run.ship.speed).is_equal(ship["velocidade"])
-	assert_str(main.run.weapon_data["id"]).is_equal(ship["arma_inicial"])
+	assert_str(main.run.weapon.data["id"]).is_equal(ship["arma_inicial"])
 
 
 func test_rn_002_01_tecla_move_a_nave_da_partida() -> void:

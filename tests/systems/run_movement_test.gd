@@ -4,11 +4,17 @@ const SHIP := {
 	"id": "teste", "velocidade": 400.0, "tamanho": {"largura": 100.0, "altura": 60.0},
 }
 
+const WEAPON := {
+	"id": "arma", "projetil": "tiro", "espacamento": 0.0,
+	"niveis": [{"dano": 1.0, "cadencia_s": 1.0, "projeteis": 1.0}],
+}
+const PROJECTILE := {"id": "tiro", "velocidade": 900.0, "raio": 6.0}
+
 var direction := Vector2i.ZERO
 
 
 func create_run() -> Run:
-	var run := Run.new(SHIP, {}, func() -> Vector2i: return direction)
+	var run := Run.new(SHIP, WEAPON, PROJECTILE, func() -> Vector2i: return direction)
 	add_child(auto_free(run))
 	run.set_physics_process(false)
 	return run
