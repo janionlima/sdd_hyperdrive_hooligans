@@ -92,3 +92,21 @@ erros.
 - **Decisão**: tecla F9, em um nó que só age se `OS.is_debug_build()`. O teste injeta esse valor, porque os
   testes sempre rodam em versão de desenvolvimento.
 - **Justificativa**: ainda não há exportação do jogo; injetar o valor permite verificar a RN-002-28 agora.
+
+## Resultado do teste de carga (T066)
+
+Medido em 2026-12-25 com `uv run python tools/carga.py`, no PC de referência, em janela de 1920×1080:
+
+| Medida | Valor |
+| --- | --- |
+| Quadros medidos | 26.993, em 60,0 s |
+| Mediana | 2,08 ms |
+| p99 | 3,71 ms |
+| Pior quadro | 7,99 ms |
+| Quadros em até 1/120 s (8,33 ms) | 100,00% |
+
+- **Passou** (RN-002-24, CS-002-03). Ao menos 1.000 projéteis ativos em todos os quadros, e capacidade do pool
+  constante.
+- **Condição**: havia outros programas abertos, inclusive dois jogos e editores, ao contrário do que pede o
+  quickstart. Isso só pode ter piorado o resultado; com a máquina livre, a folga tende a ser maior.
+- **Pendente**: a medição no Steam Deck, obrigatória até o portão da etapa 2.

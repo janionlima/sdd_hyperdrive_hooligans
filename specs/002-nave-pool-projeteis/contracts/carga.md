@@ -13,7 +13,8 @@ Roda `tests/load/projectile_load.tscn`: o jogo com 1.000 projéteis ativos, repo
 Só passa se **todas** as condições valerem, sem contar o aquecimento (RN-002-24):
 
 - ao menos 99% dos quadros no limite;
-- 1.000 projéteis ativos em todos os quadros medidos;
+- ao menos 1.000 projéteis ativos em todos os quadros medidos (o teste repõe até 1.050, para cobrir os que
+  saem durante o passo);
 - capacidade do pool igual no início e no fim;
 - nenhum erro no log, e o relatório final presente.
 

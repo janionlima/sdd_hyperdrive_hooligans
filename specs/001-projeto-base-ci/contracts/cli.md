@@ -10,6 +10,7 @@ Todos os comandos rodam na raiz do repositório.
 | `dados` | Valida `data/` | RN-001-03 a 10, 22, 25 |
 | `testes` | Testes do jogo, sem editor nem tela | RN-001-01, 11 a 15, 23 |
 | `cena` | Roda a cena inicial e procura erros no log | RN-001-01 |
+| `carga` | Teste de carga sem tela, contra regressões; ver [carga.md](../../002-nave-pool-projeteis/contracts/carga.md) | RN-002-24 |
 | (nenhuma) | Todas, na ordem acima, mesmo que uma falhe | RN-001-19 |
 
 | Código | Significado |

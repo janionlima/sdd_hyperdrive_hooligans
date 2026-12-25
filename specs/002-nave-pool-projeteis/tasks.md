@@ -57,11 +57,11 @@ RN-002-25 e a RN-002-26 na US1; ficam aqui porque todas as histórias dependem d
 ### Testes da Fundação
 
 - [X] T002 Criar `tests/fixtures/paridade_validacao.json`, com todos os casos mínimos de `contracts/validacao.md`: arquivos de `data/` como texto e os problemas esperados, por arquivo e campo (RN-002-26)
-- [X] T003 Escrever teste de RN-002-26 em `tools/tests/test_paridade.py`: `validar_dados.py` aponta exatamente os arquivos e campos esperados em cada caso (depende de T002)
+- [X] T003 Escrever teste de RN-002-26 em `tools/tests/test_paridade.py`: `validar_dados.py` aponta exatamente os arquivos e campos esperados em cada caso (CS-002-05; depende de T002)
 - [X] T004 [P] Escrever testes de RN-002-25 em `tools/tests/test_dados_nave.py`, com os schemas reais copiados para uma pasta temporária: dados válidos passam; arma inexistente, projétil inexistente, arma sem nível e casco máximo zero geram os quatro problemas em uma execução; cada restrição de `data-model.md` recusa um valor fora dela
 - [X] T005 [P] Escrever testes de RN-002-26 em `tests/domain/strict_json_test.gd`: aceita JSON válido, com escapes e aninhamento; recusa cada caso de D4 em `research.md`, com linha e coluna
 - [X] T006 [P] Escrever testes de RN-002-26 em `tests/domain/schema_validator_test.gd`: cada palavra-chave de `contracts/validacao.md` aceita e recusa um valor; palavra-chave desconhecida é problema; os três schemas do repositório só usam as aceitas
-- [X] T007 Escrever testes de RN-002-26 em `tests/domain/data_catalog_test.gd`: todos os casos de `tests/fixtures/paridade_validacao.json` geram os arquivos e campos esperados; dados válidos são encontrados por tipo e `id` (depende de T002)
+- [X] T007 Escrever testes de RN-002-26 em `tests/domain/data_catalog_test.gd`: todos os casos de `tests/fixtures/paridade_validacao.json` geram os arquivos e campos esperados; dados válidos são encontrados por tipo e `id` (CS-002-05; depende de T002)
 - [X] T008 [P] Escrever testes de RN-002-26 em `tests/systems/data_files_test.gd`: lê schemas e itens das pastas pedidas, inclusive subpastas, a partir de uma raiz informada; arquivo ilegível vira problema; os dados do repositório carregam sem problemas
 
 ### Dados da Fundação
@@ -186,18 +186,18 @@ repetir até a destruição
 
 ### Testes da História 4 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T058 [P] [US4] Escrever testes de RN-002-20, RN-002-21, RN-002-22 e RN-002-23 em `tests/systems/projectile_pool_test.gd`: capacidade constante em 60 segundos de disparos após o aquecimento; volta ao pool só inteiramente fora, nas quatro bordas; reaproveitado com outro dano, velocidade, raio e tipo; pool de 10 cheio atende o 11º sem interromper os demais, e depois 11 disparos não aumentam a capacidade
-- [ ] T059 [P] [US4] Escrever testes de RN-002-24 em `tools/tests/test_carga.py`, com relatórios simulados: passa com 99% dos quadros no limite; falha com menos, com projéteis ativos abaixo de 1.000, com capacidade alterada, com erro no log e sem relatório; limite padrão, `--fps` e códigos de saída de `contracts/carga.md`
-- [ ] T060 [P] [US4] Atualizar `tools/tests/test_verificar.py` para esperar a etapa `carga` depois de `cena`; `tools/tests/test_workflow.py` já exige um passo por etapa (RN-002-24)
+- [X] T058 [P] [US4] Escrever testes de RN-002-20, RN-002-21, RN-002-22 e RN-002-23 em `tests/systems/projectile_pool_test.gd`: capacidade constante em 60 segundos de disparos após o aquecimento; volta ao pool só inteiramente fora, nas quatro bordas; reaproveitado com outro dano, velocidade, raio e tipo; pool de 10 cheio atende o 11º sem interromper os demais, e depois 11 disparos não aumentam a capacidade
+- [X] T059 [P] [US4] Escrever testes de RN-002-24 em `tools/tests/test_carga.py`, com relatórios simulados: passa com 99% dos quadros no limite; falha com menos, com projéteis ativos abaixo de 1.000, com capacidade alterada, com erro no log e sem relatório; limite padrão, `--fps` e códigos de saída de `contracts/carga.md`
+- [X] T060 [P] [US4] Atualizar `tools/tests/test_verificar.py` para esperar a etapa `carga` depois de `cena`; `tools/tests/test_workflow.py` já exige um passo por etapa (RN-002-24)
 
 ### Código da História 4
 
-- [ ] T061 [US4] Transformar `src/systems/projectile_system.gd` em pool: liberar por troca com o último ativo, sobrescrever todos os campos ao reaproveitar e dobrar a capacidade quando faltar (RN-002-20 a RN-002-23)
-- [ ] T062 [US4] Fazer `src/presentation/projectile_view.gd` acompanhar o crescimento da capacidade e desenhar só os ativos (RN-002-23; depende de T061)
-- [ ] T063 [US4] Criar o teste de carga em `tests/load/projectile_load.tscn` e `tests/load/projectile_load.gd`: a partida real, com 1.000 ativos repostos ao sair, aquecimento, medição do intervalo entre quadros e relatório final (RN-002-24; depende de T061 e T062)
-- [ ] T064 [US4] Implementar `tools/carga.py`, que roda o teste com passo fixo e sem sincronismo e avalia o relatório, conforme `contracts/carga.md` (RN-002-24; depende de T063)
-- [ ] T065 [US4] Acrescentar a etapa `carga`, sem tela e com o limite de regressão, a `tools/verificar.py` e um passo a `.github/workflows/verificacao.yml` (RN-002-24; depende de T064)
-- [ ] T066 [US4] Rodar `uv run python tools/carga.py` no PC de referência, com outros programas pesados fechados, e registrar o resultado em `specs/002-nave-pool-projeteis/research.md`; se não passar, parar e propor a correção (RN-002-24; depende de T064)
+- [X] T061 [US4] Transformar `src/systems/projectile_system.gd` em pool: liberar por troca com o último ativo, sobrescrever todos os campos ao reaproveitar e dobrar a capacidade quando faltar (RN-002-20 a RN-002-23)
+- [X] T062 [US4] Fazer `src/presentation/projectile_view.gd` acompanhar o crescimento da capacidade e desenhar só os ativos (RN-002-23; depende de T061)
+- [X] T063 [US4] Criar o teste de carga em `tests/load/projectile_load.tscn` e `tests/load/projectile_load.gd`: a partida real, com 1.000 ativos repostos ao sair, aquecimento, medição do intervalo entre quadros e relatório final (RN-002-24, CS-002-03; depende de T061 e T062)
+- [X] T064 [US4] Implementar `tools/carga.py`, que roda o teste com passo fixo e sem sincronismo e avalia o relatório, conforme `contracts/carga.md` (RN-002-24; depende de T063)
+- [X] T065 [US4] Acrescentar a etapa `carga`, sem tela e com o limite de regressão, a `tools/verificar.py` e um passo a `.github/workflows/verificacao.yml` (RN-002-24; depende de T064)
+- [X] T066 [US4] Rodar `uv run python tools/carga.py` no PC de referência, com outros programas pesados fechados, e registrar o resultado em `specs/002-nave-pool-projeteis/research.md`; se não passar, parar e propor a correção (RN-002-24, CS-002-03; depende de T064)
 
 **Ponto de verificação**: as cinco etapas passam, e a medição no PC cumpre a folga de 2 vezes
 

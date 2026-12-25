@@ -49,3 +49,7 @@ jobs:
       - name: cena
         if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
         run: uv run python tools/verificar.py cena
+
+      - name: carga
+        if: ${{ !cancelled() && steps.preparar.outcome == 'success' }}
+        run: uv run python tools/verificar.py carga

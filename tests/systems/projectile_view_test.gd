@@ -30,6 +30,20 @@ func test_rn_002_29_desenha_o_que_esta_no_sistema() -> void:
 		assert_drawn_as_system()
 
 
+func test_rn_002_23_acompanha_o_crescimento_e_desenha_so_os_ativos() -> void:
+	var before := system.capacity()
+	for i in before + 1:
+		system.spawn(Vector2(500, 500), Vector2(6000 if i % 2 else 60, 0), 4.0, 1.0, "teste")
+	system.publish()
+	assert_int(view.multimesh.instance_count).is_equal(system.capacity())
+	assert_drawn_as_system()
+	system.advance(1.0)
+	system.publish()
+	assert_int(system.active_count()).is_between(1, before)
+	assert_int(view.multimesh.instance_count).is_equal(system.capacity())
+	assert_drawn_as_system()
+
+
 func assert_drawn_as_system() -> void:
 	assert_int(view.multimesh.visible_instance_count).is_equal(system.active_count())
 	var buffer := view.multimesh.buffer

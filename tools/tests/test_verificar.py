@@ -100,8 +100,28 @@ def test_rn_001_19_so_a_etapa_dados_dispensa_o_godot():
     assert [n for n, e in verificar.ETAPAS.items() if not e.usa_godot] == ["dados"]
 
 
-def test_rn_001_19_etapas_na_ordem_do_contrato():
-    assert list(verificar.ETAPAS) == ["ferramentas", "dados", "testes", "cena"]
+def test_rn_001_19_e_rn_002_24_etapas_na_ordem_do_contrato():
+    assert list(verificar.ETAPAS) == ["ferramentas", "dados", "testes", "cena", "carga"]
+
+
+@pytest.mark.parametrize("codigo, passou", [(0, True), (1, False)])
+def test_rn_002_24_etapa_carga_usa_o_limite_de_regressao(monkeypatch, codigo, passou):
+    chamadas = []
+
+    def rodar(argumentos, raiz):
+        chamadas.append(argumentos)
+        return codigo
+
+    monkeypatch.setattr(verificar, "rodar_python", rodar)
+    assert verificar.etapa_carga(verificar.RAIZ) is passou
+    assert chamadas[0][0].endswith("carga.py")
+    assert chamadas[0][1:] == ["--fps", "60", "--sem-tela"]
+
+
+def test_rn_002_24_carga_que_nao_pode_rodar_nao_e_falha(monkeypatch):
+    monkeypatch.setattr(verificar, "rodar_python", lambda *_: 2)
+    with pytest.raises(NaoVerificavel):
+        verificar.etapa_carga(verificar.RAIZ)
 
 
 def test_rn_001_19_etapa_desconhecida_e_uso_incorreto(capsys):

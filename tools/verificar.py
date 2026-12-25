@@ -65,9 +65,10 @@ def etapa_dados(raiz: Path) -> bool:
     return codigo == 0
 
 
-def rodar_godot(raiz: Path, *argumentos: str) -> tuple[int, str]:
-    """Roda o Godot sem tela e devolve o código de saída e o log."""
-    comando = [localizar_godot(), "--headless", "--path", str(raiz), *argumentos]
+def rodar_godot(raiz: Path, *argumentos: str, sem_tela: bool = True) -> tuple[int, str]:
+    """Roda o Godot e devolve o código de saída e o log."""
+    tela = ["--headless"] if sem_tela else []
+    comando = [localizar_godot(), *tela, "--path", str(raiz), *argumentos]
     try:
         processo = subprocess.run(
             comando,
@@ -80,6 +81,11 @@ def rodar_godot(raiz: Path, *argumentos: str) -> tuple[int, str]:
         log = (erro.stdout or b"").decode("utf-8", "replace")
         return 1, f"{log}\nO Godot não terminou em {LIMITE_SEGUNDOS} s."
     return processo.returncode, processo.stdout.decode("utf-8", "replace")
+
+
+def erros_no_log(log: str) -> list[str]:
+    """O Godot termina com 0 mesmo com erro de script; o log é que os mostra."""
+    return [linha for linha in log.splitlines() if linha.startswith(("ERROR", "SCRIPT ERROR"))]
 
 
 def importar(raiz: Path) -> bool:
@@ -116,10 +122,7 @@ def etapa_testes(raiz: Path) -> bool:
 
 
 def etapa_cena(raiz: Path) -> bool:
-    """Roda a cena inicial por alguns quadros (RN-001-01).
-
-    O Godot termina com 0 mesmo com erro de script, por isso o log também é conferido.
-    """
+    """Roda a cena inicial por alguns quadros e confere o log (RN-001-01)."""
     projeto = (raiz / "project.godot").read_text(encoding="utf-8")
     if not re.search(r'^run/main_scene="[^"]', projeto, re.MULTILINE):
         # Rodar assim abriria uma janela de erro do Godot no Windows, mesmo com --headless.
@@ -129,10 +132,19 @@ def etapa_cena(raiz: Path) -> bool:
         return False
     codigo, log = rodar_godot(raiz, "--quit-after", "30")
     print(log)
-    erros = [linha for linha in log.splitlines() if linha.startswith(("ERROR", "SCRIPT ERROR"))]
+    erros = erros_no_log(log)
     if codigo != 0 or erros:
         print(f"A cena inicial terminou com código {codigo} e {len(erros)} erro(s) no log.")
     return codigo == 0 and not erros
+
+
+def etapa_carga(raiz: Path) -> bool:
+    """Teste de carga contra regressões grandes; não comprova a meta (RN-002-24)."""
+    medidor = Path(__file__).resolve().with_name("carga.py")
+    codigo = rodar_python([str(medidor), "--fps", "60", "--sem-tela"], raiz)
+    if codigo == 2:
+        raise NaoVerificavel("o teste de carga não pôde rodar")
+    return codigo == 0
 
 
 ETAPAS: dict[str, Etapa] = {
@@ -140,6 +152,7 @@ ETAPAS: dict[str, Etapa] = {
     "dados": Etapa(etapa_dados, usa_godot=False),
     "testes": Etapa(etapa_testes),
     "cena": Etapa(etapa_cena),
+    "carga": Etapa(etapa_carga),
 }
 
 

@@ -27,8 +27,8 @@ func _init(system: ProjectileSystem) -> void:
 
 func _refresh() -> void:
 	var count := _system.active_count()
-	if count > multimesh.instance_count:
-		multimesh.instance_count = nearest_po2(count)
+	if _system.capacity() != multimesh.instance_count:
+		multimesh.instance_count = _system.capacity()
 		_buffer.resize(multimesh.instance_count * STRIDE)
 	for i in count:
 		var at := i * STRIDE
