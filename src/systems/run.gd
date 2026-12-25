@@ -38,8 +38,13 @@ func _physics_process(delta: float) -> void:
 
 
 ## A ordem é fixa: o projétil recém-disparado já nasce no lugar certo e não avança de novo.
+## Destruída a nave, só os projéteis seguem (RN-002-14).
 func advance(delta: float) -> void:
-	ship.move(_read_direction.call(), delta, play_area())
+	var in_action := not ship.hull.is_destroyed()
+	if in_action:
+		ship.move(_read_direction.call(), delta, play_area())
+		ship.advance(delta)
 	projectiles.advance(delta)
-	weapon.advance(delta, ship.front(), projectiles)
+	if in_action:
+		weapon.advance(delta, ship.front(), projectiles)
 	projectiles.publish()

@@ -11,6 +11,7 @@ const SKY := Color("1b2740")
 const STAR := Color("51638a")
 const HILL := Color("26375a")
 const ERROR_TEXT := Color("f2f4f8")
+const DEBUG_TEXT := Color("f2f4f8")
 
 
 ## Magenta e laranja brilhantes são só dos projéteis inimigos.

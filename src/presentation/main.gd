@@ -10,6 +10,8 @@ const FOLDERS: Array[String] = ["ships", "weapons", "projectiles"]
 
 var run: Run
 var background: Background
+var ship_view: ShipView
+var debug_hull_label: DebugHullLabel
 var error_screen: DataErrorScreen
 
 # Guardada aqui porque um Callable não mantém vivo o objeto a que pertence.
@@ -34,9 +36,14 @@ func _start(ship_data: Dictionary, weapon_data: Dictionary, projectile_data: Dic
 	add_child(background)
 	_input_reader = PlayerInput.new()
 	run = Run.new(ship_data, weapon_data, projectile_data, _input_reader.direction)
-	run.ship.add_child(ShipView.new(run.ship.size))
+	ship_view = ShipView.new(run.ship.size, run.ship.hitbox_radius)
+	run.ship.add_child(ship_view)
 	add_child(ProjectileView.new(run.projectiles))
 	add_child(run)
+	var debug_damage := DebugDamage.new(run.ship)
+	add_child(debug_damage)
+	debug_hull_label = DebugHullLabel.new(debug_damage)
+	add_child(debug_hull_label)
 
 
 func _refuse(problems: Array[DataProblem]) -> void:

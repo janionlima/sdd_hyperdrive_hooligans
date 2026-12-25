@@ -2,6 +2,7 @@ extends GdUnitTestSuite
 
 const SHIP := {
 	"id": "teste", "velocidade": 400.0, "tamanho": {"largura": 100.0, "altura": 60.0},
+	"casco_max": 100.0, "invulnerabilidade_s": 1.0, "hitbox_raio": 5.0,
 }
 const PROJECTILE := {"id": "tiro", "velocidade": 900.0, "raio": 6.0}
 const LEVEL_1 := {"dano": 8.0, "cadencia_s": 0.25, "projeteis": 1.0}

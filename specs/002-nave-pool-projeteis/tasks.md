@@ -158,21 +158,21 @@ repetir até a destruição
 
 ### Testes da História 3 (OBRIGATÓRIOS) ⚠️
 
-- [ ] T046 [P] [US3] Escrever testes de RN-002-06, RN-002-07, RN-002-08 e RN-002-09 em `tests/domain/hull_test.gd`: começa cheio; dano reduz até zero; zero e negativo ignorados; dano ignorado na janela, sem prolongá-la; volta a sofrer dano exatamente ao fim, também somando 60 parcelas de 1/60; dois danos no mesmo instante; dano fatal não inicia invulnerabilidade
-- [ ] T047 [P] [US3] Escrever testes de RN-002-06, RN-002-13 e RN-002-14 em `tests/systems/run_damage_test.gd`: casco do dado; `ship_destroyed` emitido uma vez e só com casco zero; sinais de início e fim da invulnerabilidade; nave destruída não se move, não dispara nem sofre dano; projéteis já disparados seguem
-- [ ] T048 [P] [US3] Escrever testes de RN-002-10, RN-002-12 e RN-002-14 em `tests/systems/ship_view_test.gd`: alterna ao menos duas vezes durante a invulnerabilidade e termina visível; não pisca fora dela; o ponto não pisca e coincide com a hitbox em posição e tamanho; a nave destruída não aparece
-- [ ] T049 [P] [US3] Escrever testes de RN-002-11 em `tests/systems/hitbox_test.gd`: em todas as naves de `data/ships/`, a hitbox é menor que o desenho na largura e na altura; continua centrada com a nave em movimento
-- [ ] T050 [P] [US3] Escrever testes de RN-002-27 e RN-002-28 em `tests/systems/debug_damage_test.gd`: dois acionamentos na mesma invulnerabilidade tiram casco uma vez e informam o casco nas duas; desligado, como na versão distribuída, nada muda; o valor padrão vem de `OS.is_debug_build()`
+- [X] T046 [P] [US3] Escrever testes de RN-002-06, RN-002-07, RN-002-08 e RN-002-09 em `tests/domain/hull_test.gd`: começa cheio; dano reduz até zero; zero e negativo ignorados; dano ignorado na janela, sem prolongá-la; volta a sofrer dano exatamente ao fim, também somando 60 parcelas de 1/60; dois danos no mesmo instante; dano fatal não inicia invulnerabilidade
+- [X] T047 [P] [US3] Escrever testes de RN-002-06, RN-002-13 e RN-002-14 em `tests/systems/run_damage_test.gd`: casco do dado; `ship_destroyed` emitido uma vez e só com casco zero; sinais de início e fim da invulnerabilidade; nave destruída não se move, não dispara nem sofre dano; projéteis já disparados seguem
+- [X] T048 [P] [US3] Escrever testes de RN-002-10, RN-002-12 e RN-002-14 em `tests/systems/ship_view_test.gd`: alterna ao menos duas vezes durante a invulnerabilidade e termina visível; não pisca fora dela; o ponto não pisca e coincide com a hitbox em posição e tamanho; a nave destruída não aparece
+- [X] T049 [P] [US3] Escrever testes de RN-002-11 em `tests/systems/hitbox_test.gd`: em todas as naves de `data/ships/`, a hitbox é menor que o desenho na largura e na altura; continua centrada com a nave em movimento
+- [X] T050 [P] [US3] Escrever testes de RN-002-27 e RN-002-28 em `tests/systems/debug_damage_test.gd`: dois acionamentos na mesma invulnerabilidade tiram casco uma vez e informam o casco nas duas; desligado, como na versão distribuída, nada muda; o valor padrão vem de `OS.is_debug_build()`
 
 ### Código da História 3
 
-- [ ] T051 [P] [US3] Implementar casco e invulnerabilidade em `src/domain/hull.gd`, com a tolerância de D7 em `research.md` (RN-002-06 a RN-002-09)
-- [ ] T052 [P] [US3] Criar o barramento em `src/systems/events.gd`, com os sinais de `contracts/eventos.md`, e registrá-lo como autoload `Events` em `project.godot` (RN-002-10, RN-002-13)
-- [ ] T053 [US3] Acrescentar casco, hitbox, `take_damage` e sinais a `src/systems/ship.gd` (RN-002-06 a RN-002-11, RN-002-13; depende de T051 e T052)
-- [ ] T054 [US3] Em `src/systems/run.gd`, avançar o casco e parar movimento e tiro da nave destruída, mantendo os projéteis (RN-002-09, RN-002-14; depende de T053)
-- [ ] T055 [US3] Acrescentar piscar, ponto da hitbox e sumiço a `src/presentation/ship_view.gd` (RN-002-10, RN-002-12, RN-002-14; depende de T053)
-- [ ] T056 [US3] Implementar o comando de depuração, com o casco resultante na tela e no log, em `src/systems/debug_damage.gd` (RN-002-27, RN-002-28; depende de T053)
-- [ ] T057 [US3] Ligar o comando de depuração em `src/presentation/main.gd` (RN-002-27; depende de T054, T055 e T056)
+- [X] T051 [P] [US3] Implementar casco e invulnerabilidade em `src/domain/hull.gd`, com a tolerância de D7 em `research.md` (RN-002-06 a RN-002-09)
+- [X] T052 [P] [US3] Criar o barramento em `src/systems/events.gd`, com os sinais de `contracts/eventos.md`, e registrá-lo como autoload `Events` em `project.godot` (RN-002-10, RN-002-13)
+- [X] T053 [US3] Acrescentar casco, hitbox, `take_damage` e sinais a `src/systems/ship.gd` (RN-002-06 a RN-002-11, RN-002-13; depende de T051 e T052)
+- [X] T054 [US3] Em `src/systems/run.gd`, avançar o casco e parar movimento e tiro da nave destruída, mantendo os projéteis (RN-002-09, RN-002-14; depende de T053)
+- [X] T055 [US3] Acrescentar piscar, ponto da hitbox e sumiço a `src/presentation/ship_view.gd` (RN-002-10, RN-002-12, RN-002-14; depende de T053)
+- [X] T056 [US3] Implementar o comando de depuração, com o casco resultante no log e em um sinal, em `src/systems/debug_damage.gd`, e mostrá-lo na tela em `src/presentation/debug_hull_label.gd` (RN-002-27, RN-002-28; depende de T053)
+- [X] T057 [US3] Ligar o comando de depuração em `src/presentation/main.gd` (RN-002-27; depende de T054, T055 e T056)
 
 **Ponto de verificação**: histórias 1 a 3 funcionam juntas, e F9 leva a nave até a destruição
 

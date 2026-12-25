@@ -13,6 +13,9 @@ A spec 003 em diante pode acrescentar sinais; mudar estes exige revisar esta lis
 O `ProjectileSystem` tem um sinal próprio, `updated()`, emitido uma vez por passo. A apresentação copia as
 posições nesse momento. Ele fica fora do barramento por interessar só ao desenho.
 
+O `DebugDamage` tem o sinal próprio `hull_reported(current, maximum)`, emitido a cada acionamento
+(RN-002-27). A apresentação mostra o valor na tela; o comando só o escreve no log.
+
 ## Ações de entrada (`project.godot`)
 
 | Ações | Origem |
