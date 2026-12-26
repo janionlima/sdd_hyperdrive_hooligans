@@ -13,7 +13,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado atual
 
-Hyperdrive Hooligans é um shmup de rolagem lateral com loop de survivors-like, single-player, para Steam (Windows, Linux, Steam Deck). A spec 001 criou o esqueleto e a verificação automática; a 002, a nave pilotável, o tiro automático, o dano e o pool de projéteis. **Ainda não há inimigos nem colisão** (spec 003). O dano só vem do comando de depuração, F9.
+Hyperdrive Hooligans é um shmup de rolagem lateral com loop de survivors-like, single-player, para Steam (Windows, Linux, Steam Deck). A spec 001 criou o esqueleto e a verificação automática; a 002, a nave pilotável, o tiro automático, o dano e o pool de projéteis. **Ainda não há inimigos nem colisão** (spec 003). O dano só vem do comando de depuração, tecla K.
 
 ## Comandos
 

@@ -32,8 +32,8 @@ Abra `project.godot` no Godot e pressione F5.
 | 3 | Encostar nas quatro bordas e deslizar | Nave sempre inteira na tela (RN-002-04) |
 | 4 | Desconectar o controle com o analógico inclinado | A nave para; o teclado continua funcionando (RN-002-01) |
 | 5 | Redimensionar a janela para uma proporção diferente | Mesma área, com barras (RN-002-05) |
-| 6 | Pressionar F9 duas vezes seguidas | Só a primeira tira casco; a nave pisca e o ponto continua visível (RN-002-09, 12, 27) |
-| 7 | Repetir F9 até o casco acabar | A nave some; os tiros já disparados seguem (RN-002-13, 14) |
+| 6 | Pressionar K duas vezes seguidas | Só a primeira tira casco; a nave pisca e o ponto continua visível (RN-002-09, 12, 27) |
+| 7 | Repetir K até o casco acabar | A nave some; os tiros já disparados seguem (RN-002-13, 14) |
 | 8 | Trocar `velocidade` por `velocidad` em `data/ships/nave_inicial.json` e rodar | A partida não começa; a tela mostra os dois problemas (RN-002-26) |
 | 9 | Mudar `cadencia_s` e `projeteis` em `laser_pulsante.json` e rodar | O tiro muda, sem alterar código (CS-002-04) |
 | 10 | Jogar 10 minutos, com teclado e com controle | Nenhum erro no log (CS-002-02) |

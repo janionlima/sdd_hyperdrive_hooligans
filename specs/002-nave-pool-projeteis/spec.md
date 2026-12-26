@@ -602,7 +602,8 @@ do GDD, quando ele os define.
   não só a cada borda.
 - **RN-002-24**: o teste de carga mantém até 1.050 projéteis, para que nunca haja menos de 1.000 ativos, nem
   no passo em que alguns saem da tela.
-- **RN-002-27**: o casco resultante é informado na tela e no log.
+- **RN-002-27**: o casco resultante é informado na tela e no log. O comando passou da tecla F9 para K,
+  porque F9 suspende o jogo no editor do Godot.
 
 ## Questões em Aberto *(obrigatório)*
 

@@ -153,7 +153,7 @@ reaproveitados
 
 **Objetivo**: casco, invulnerabilidade, hitbox visível e destruição, exercitados pelo comando de depuração
 
-**Teste independente**: com F9, causar dano, ver a nave piscar, confirmar que novos danos são ignorados e
+**Teste independente**: com a tecla K, causar dano, ver a nave piscar, confirmar que novos danos são ignorados e
 repetir até a destruição
 
 ### Testes da História 3 (OBRIGATÓRIOS) ⚠️
@@ -174,7 +174,7 @@ repetir até a destruição
 - [X] T056 [US3] Implementar o comando de depuração, com o casco resultante no log e em um sinal, em `src/systems/debug_damage.gd`, e mostrá-lo na tela em `src/presentation/debug_hull_label.gd` (RN-002-27, RN-002-28; depende de T053)
 - [X] T057 [US3] Ligar o comando de depuração em `src/presentation/main.gd` (RN-002-27; depende de T054, T055 e T056)
 
-**Ponto de verificação**: histórias 1 a 3 funcionam juntas, e F9 leva a nave até a destruição
+**Ponto de verificação**: histórias 1 a 3 funcionam juntas, e a tecla K leva a nave até a destruição
 
 ---
 
@@ -207,7 +207,7 @@ repetir até a destruição
 
 **Objetivo**: documentação e verificação final da spec
 
-- [X] T067 [P] Atualizar `README.md`: como jogar, comandos da nave, F9, etapa `carga` e `tools/carga.py`
+- [X] T067 [P] Atualizar `README.md`: como jogar, comandos da nave, dano de depuração, etapa `carga` e `tools/carga.py`
 - [X] T068 [P] Atualizar `CLAUDE.md`: estado atual, etapa `carga`, validação no carregamento e a lista de paridade
 - [X] T069 [P] Registrar em `docs/gdd.md`, no portão da etapa 2, a medição pendente no Steam Deck com `tools/carga.py --fps 60` (RN-002-24)
 - [X] T070 Medir o tempo do hook com a etapa nova e registrá-lo em `specs/002-nave-pool-projeteis/research.md`

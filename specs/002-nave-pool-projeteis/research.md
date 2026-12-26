@@ -75,7 +75,8 @@ erros.
 
 - **Medido**: em janelas de 1920×1080, 1280×800 (16:10) e 3440×1440, a área visível foi sempre 1920×1080,
   centralizada com barras.
-- **Decisão**: manter a configuração atual e declarar `aspect="keep"` de forma explícita (RN-002-05).
+- **Decisão**: manter a configuração atual, com a proporção `keep` (RN-002-05). É o padrão do Godot, e o editor
+  remove a linha ao salvar `project.godot`; `play_area_test.gd` confere o comportamento.
 
 ## D7. Tempo: passo fixo de física, com regras que aceitam qualquer passo
 
@@ -89,9 +90,11 @@ erros.
 
 ## D8. Comando de depuração: ligado só em versão de desenvolvimento
 
-- **Decisão**: tecla F9, em um nó que só age se `OS.is_debug_build()`. O teste injeta esse valor, porque os
+- **Decisão**: tecla K, em um nó que só age se `OS.is_debug_build()`. O teste injeta esse valor, porque os
   testes sempre rodam em versão de desenvolvimento.
 - **Justificativa**: ainda não há exportação do jogo; injetar o valor permite verificar a RN-002-28 agora.
+- **Tecla**: era F9 até 2026-12-25. No editor do Godot, F9 suspende e retoma o jogo (F10 avança um quadro), e o
+  dano aparecia como uma pausa.
 
 ## Resultado do teste de carga (T066)
 

@@ -68,7 +68,7 @@ specs/002-nave-pool-projeteis/
 ### Código
 
 ```text
-project.godot                      # ações de entrada, autoload Events, aspect="keep"
+project.godot                      # ações de entrada, autoload Events
 data/
 ├── schemas/ship.json  weapon.json  projectile.json
 └── ships/nave_inicial.json  weapons/laser_pulsante.json  projectiles/pulso_laser.json

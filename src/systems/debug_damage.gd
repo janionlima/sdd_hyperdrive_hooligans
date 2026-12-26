@@ -1,6 +1,6 @@
 class_name DebugDamage
 extends Node
-## Comando de depuração (F9) que causa dano à nave pelas regras normais (RN-002-27, RN-002-28).
+## Comando de depuração (tecla K) que causa dano à nave pelas regras normais (RN-002-27, RN-002-28).
 
 ## O casco depois de cada acionamento, mesmo quando o dano foi ignorado.
 signal hull_reported(current: float, maximum: float)

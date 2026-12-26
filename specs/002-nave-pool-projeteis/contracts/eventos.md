@@ -23,4 +23,4 @@ O `DebugDamage` tem o sinal próprio `hull_reported(current, maximum)`, emitido 
 | `key_left`, `key_right`, `key_up`, `key_down` | setas e WASD, pela posição física da tecla |
 | `dpad_left`, `dpad_right`, `dpad_up`, `dpad_down` | direcional digital |
 | `stick_left`, `stick_right`, `stick_up`, `stick_down` | analógico esquerdo, com zona neutra |
-| `debug_damage` | F9, só em versão de desenvolvimento (RN-002-27, 28) |
+| `debug_damage` | Tecla K, só em versão de desenvolvimento (RN-002-27, 28) |

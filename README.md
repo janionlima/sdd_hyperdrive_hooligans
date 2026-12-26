@@ -39,7 +39,7 @@ Abra `project.godot` no Godot e pressione F5 ou, no PowerShell, sem abrir o edit
 | Comando | Ação |
 | --- | --- |
 | Setas ou WASD; analógico esquerdo ou direcional do controle | Mover a nave; o tiro é automático |
-| F9 (só em desenvolvimento) | Causar dano à nave e mostrar o casco |
+| K (só em desenvolvimento) | Causar dano à nave e mostrar o casco |
 
 Ainda não há inimigos. Quando a nave é destruída, reabra o jogo para recomeçar.
 
