@@ -13,15 +13,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Estado atual
 
-Hyperdrive Hooligans é um shmup de rolagem lateral com loop de survivors-like, single-player, para Steam (Windows, Linux, Steam Deck). A spec 001 criou o esqueleto do jogo e a verificação automática; **ainda não há mecânicas**.
+Hyperdrive Hooligans é um shmup de rolagem lateral com loop de survivors-like, single-player, para Steam (Windows, Linux, Steam Deck). A spec 001 criou o esqueleto e a verificação automática; a 002, a nave pilotável, o tiro automático, o dano e o pool de projéteis. **Ainda não há inimigos nem colisão** (spec 003). O dano só vem do comando de depuração, F9.
 
 ## Comandos
 
 Exigem `uv` e o Godot 4.7.2 exato, em `GODOT_BIN` ou no `PATH`. Preparação de um clone: `README.md`.
 
 - Tudo, como no hook e no GitHub: `uv run python tools/verificar.py`
-- Uma etapa: `uv run python tools/verificar.py dados` (ou `ferramentas`, `testes`, `cena`)
+- Uma etapa: `uv run python tools/verificar.py dados` (ou `ferramentas`, `testes`, `cena`, `carga`)
 - Um arquivo de testes do jogo (menor unidade que o gdUnit4 aceita na linha de comando; importe antes com `--import` se criou um `class_name`): `& $env:GODOT_BIN --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests/domain/seeded_rng_test.gd`
+- Medir o desempenho com 1.000 projéteis, na tela, por 60 s: `uv run python tools/carga.py`. É esta medição que vale para a meta; a etapa `carga` só acusa regressões grandes. A do Steam Deck (`--fps 60`) está pendente até o portão da etapa 2.
 - Um teste das ferramentas: `uv run pytest -n 0 tools/tests/test_itens.py -k campo_desconhecido`
 
 O código de saída do Godot e do gdUnit4 não basta: ambos terminam com 0 em alguns erros. Por isso, use `verificar.py` para concluir que algo passou.
@@ -59,15 +60,17 @@ Camadas cujas dependências apontam só para baixo:
 1. **Apresentação** (`src/presentation/`): HUD, menus, efeitos, áudio. Só escuta sinais; nunca altera o estado do jogo.
 2. **Sistemas** (`src/systems/`, `src/behaviors/`): nós do Godot que executam as regras do domínio e publicam sinais no barramento de eventos (`enemy_killed`, `level_up`, `collectible_dropped`).
 3. **Domínio** (`src/domain/`): regras puras (XP, sorteio, dano, drops, economia do hangar). As classes não herdam de `Node` e são testáveis em modo headless.
-4. **Dados** (`data/`): JSON validado por schema (`data/schemas/`) na CI e, a partir da primeira spec em que o jogo carregar dados, também no carregamento. Convenções dos schemas: `specs/001-projeto-base-ci/contracts/schemas.md`. Dado inválido ou referência inexistente quebra o build.
+4. **Dados** (`data/`): JSON validado por schema (`data/schemas/`) na CI (`tools/validar_dados.py`) e pelo jogo ao carregar (`src/domain/data/`). Convenções dos schemas: `specs/001-projeto-base-ci/contracts/schemas.md`. Dado inválido ou referência inexistente quebra o build.
 
 A **Plataforma** (`src/platform/`) reúne save com migração de versão, entrada e Steamworks.
+
+As duas validações devem dar o mesmo resultado: ao mudar uma regra, ou usar no schema uma palavra-chave nova, altere ambas e acrescente o caso a `tests/fixtures/paridade_validacao.json`, que os dois conjuntos de testes leem. O jogo recusa palavras-chave que não conhece; ver `specs/002-nave-pool-projeteis/contracts/validacao.md`.
 
 Restrições que atravessam as camadas:
 
 - Conteúdo novo (inimigo, upgrade, fase) deve ser só um arquivo de dados, combinando componentes existentes de movimento, tiro e ambiente.
 - Todo sorteio usa o RNG com seed da run (`SeededRng`); uma seed precisa reproduzir a run, e os testes de simulação com bots dependem disso.
-- Projéteis, inimigos e itens usam pool de objetos. A meta é 60 FPS no Steam Deck com 300 inimigos e 1.000 projéteis.
+- Projéteis, inimigos e itens usam pool de objetos. Projéteis são listas compactas em `ProjectileSystem`, não nós: a colisão será feita sobre as listas, e o índice de um projétil só vale até o próximo passo. A meta é 60 FPS no Steam Deck com 300 inimigos e 1.000 projéteis.
 - Magenta e laranja brilhantes com borda branca são reservados aos projéteis inimigos; não os use no cenário nem nos tiros do jogador.
 
 Os testes se dividem em `tests/domain/`, `tests/systems/` (cenas pequenas em headless) e `tests/simulation/` (milhares de runs com seed fixa, verificando faixas de balanceamento), além da validação dos dados. Os testes das ferramentas ficam em `tools/tests/` (pytest).

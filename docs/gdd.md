@@ -376,7 +376,7 @@ Portão: a integração contínua roda testes de dados e de domínio\
 1 · Núcleo jogável · Nave, tiro automático, um inimigo, XP e escolha entre 3 upgrades · Specs 002 nave e pool de projéteis · 003 inimigos e comportamentos · 004 XP e níveis · 005 sorteio de upgrades\
 Portão: 5 minutos jogáveis e divertidos, ainda com formas geométricas\
 2 · Fatia vertical · Fase 1 completa com chefe, 6 armas, 10 passivos e arte final · Specs 006 spawner de ondas · 007 chefes · 008 armas e evoluções · 009 HUD e menus\
-Portão decisivo: em playtest externo, jogadores pedem mais uma run\
+Portão decisivo: em playtest externo, jogadores pedem mais uma run. Também exige a medição pendente da spec 002 no Steam Deck: 1.000 projéteis a 60 quadros por segundo, com `uv run python tools/carga.py --fps 60` (RN-002-24)\
 3 · Meta-progressão · Colecionáveis raros, hangar, save e desbloqueios · Specs 010 colecionáveis · 011 hangar · 012 save e migração de versão\
 Portão: toda derrota rende progresso visível no hangar\
 4 · Conteúdo · Fases 2 a 9, mecânicas de ambiente, chefes e naves jogáveis · Specs 013 a 021: uma por fase · 022 naves jogáveis e conquistas\

@@ -207,12 +207,12 @@ repetir até a destruição
 
 **Objetivo**: documentação e verificação final da spec
 
-- [ ] T067 [P] Atualizar `README.md`: como jogar, comandos da nave, F9, etapa `carga` e `tools/carga.py`
-- [ ] T068 [P] Atualizar `CLAUDE.md`: estado atual, etapa `carga`, validação no carregamento e a lista de paridade
-- [ ] T069 [P] Registrar em `docs/gdd.md`, no portão da etapa 2, a medição pendente no Steam Deck com `tools/carga.py --fps 60` (RN-002-24)
+- [X] T067 [P] Atualizar `README.md`: como jogar, comandos da nave, F9, etapa `carga` e `tools/carga.py`
+- [X] T068 [P] Atualizar `CLAUDE.md`: estado atual, etapa `carga`, validação no carregamento e a lista de paridade
+- [X] T069 [P] Registrar em `docs/gdd.md`, no portão da etapa 2, a medição pendente no Steam Deck com `tools/carga.py --fps 60` (RN-002-24)
 - [ ] T070 Medir o tempo do hook com a etapa nova e registrá-lo em `specs/002-nave-pool-projeteis/research.md`
-- [ ] T071 Confirmar que todo critério de aceitação de `specs/002-nave-pool-projeteis/spec.md` tem teste que passa e cita o ID da regra, com exceção registrada do Steam Deck
-- [ ] T072 Confirmar que nada em `src/` e `tools/` está fora de `specs/002-nave-pool-projeteis/spec.md`, que nenhum valor de balanceamento está no código e que os dados em `data/` são válidos
+- [X] T071 Confirmar que todo critério de aceitação de `specs/002-nave-pool-projeteis/spec.md` tem teste que passa e cita o ID da regra, com exceção registrada do Steam Deck
+- [X] T072 Confirmar que nada em `src/` e `tools/` está fora de `specs/002-nave-pool-projeteis/spec.md`, que nenhum valor de balanceamento está no código e que os dados em `data/` são válidos
 - [ ] T073 (pessoa) Executar os cenários 1 a 10 de `specs/002-nave-pool-projeteis/quickstart.md`, incluindo a desconexão de um controle real e 10 minutos de jogo sem erro (CS-002-01, CS-002-02, CS-002-04)
 - [ ] T074 Atualizar `specs/002-nave-pool-projeteis/spec.md` com o que mudou durante a implementação (depende de T073)
 - [ ] T075 (pessoa) Autorizar o push à `main` pelo fluxo de `specs/001-projeto-base-ci/contracts/ci.md` e confirmar que `verificacao` passa no GitHub com a etapa `carga`

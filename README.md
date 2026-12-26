@@ -26,9 +26,22 @@ uv run python tools/verificar.py
 ```
 
 O terceiro comando ativa, uma vez por clone, a verificação antes de cada push. O último roda todas as
-verificações e deve terminar com quatro linhas `OK`.
+verificações e deve terminar com cinco linhas `OK`.
 
-Para rodar o jogo, abra `project.godot` no Godot e pressione F5.
+## Jogar
+
+Abra `project.godot` no Godot e pressione F5 ou, no PowerShell, sem abrir o editor:
+
+```powershell
+& $env:GODOT_BIN --path . --windowed --resolution 1280x720
+```
+
+| Comando | Ação |
+| --- | --- |
+| Setas ou WASD; analógico esquerdo ou direcional do controle | Mover a nave; o tiro é automático |
+| F9 (só em desenvolvimento) | Causar dano à nave e mostrar o casco |
+
+Ainda não há inimigos. Quando a nave é destruída, reabra o jogo para recomeçar.
 
 ## Verificar
 
@@ -39,8 +52,14 @@ Para rodar o jogo, abra `project.godot` no Godot e pressione F5.
 | `uv run python tools/verificar.py dados` | JSON de `data/` contra os schemas (dispensa o Godot) |
 | `uv run python tools/verificar.py testes` | Testes do jogo, sem abrir o editor |
 | `uv run python tools/verificar.py cena` | Cena inicial sem erros |
+| `uv run python tools/verificar.py carga` | 1.000 projéteis, sem tela, contra regressões grandes de desempenho |
 
 O código de saída é 0 se tudo passou, 1 se algo falhou e 2 se não foi possível verificar.
+
+### Medir o desempenho
+
+`uv run python tools/carga.py` abre o jogo com 1.000 projéteis por 60 segundos e exige 99% dos quadros em até
+1/120 s. Feche outros programas pesados e não minimize a janela. No Steam Deck, use `--fps 60`.
 
 ## Enviar para a `main`
 

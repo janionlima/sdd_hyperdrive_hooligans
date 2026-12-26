@@ -88,3 +88,5 @@ func test_rn_002_14_nave_destruida_sai_de_acao() -> void:
 	assert_that(run.ship.position).is_equal(position)
 	assert_int(run.projectiles.active_count()).is_equal(shots)
 	assert_vector(run.projectiles.position_of(0)).is_equal_approx(shot + Vector2(450, 0), Vector2(0.05, 0.0))
+	advance(2.0)
+	assert_int(run.projectiles.active_count()).is_equal(0)
