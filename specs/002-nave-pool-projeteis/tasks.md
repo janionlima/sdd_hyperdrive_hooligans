@@ -213,8 +213,8 @@ repetir até a destruição
 - [X] T070 Medir o tempo do hook com a etapa nova e registrá-lo em `specs/002-nave-pool-projeteis/research.md`
 - [X] T071 Confirmar que todo critério de aceitação de `specs/002-nave-pool-projeteis/spec.md` tem teste que passa e cita o ID da regra, com exceção registrada do Steam Deck
 - [X] T072 Confirmar que nada em `src/` e `tools/` está fora de `specs/002-nave-pool-projeteis/spec.md`, que nenhum valor de balanceamento está no código e que os dados em `data/` são válidos
-- [ ] T073 (pessoa) Executar os cenários 1 a 10 de `specs/002-nave-pool-projeteis/quickstart.md`, incluindo a desconexão de um controle real e 10 minutos de jogo sem erro (CS-002-01, CS-002-02, CS-002-04)
-- [ ] T074 Atualizar `specs/002-nave-pool-projeteis/spec.md` com o que mudou durante a implementação (depende de T073)
+- [X] T073 (pessoa) Executar os cenários 1 a 10 de `specs/002-nave-pool-projeteis/quickstart.md`, incluindo a desconexão de um controle real e 10 minutos de jogo sem erro (CS-002-01, CS-002-02, CS-002-04)
+- [X] T074 Atualizar `specs/002-nave-pool-projeteis/spec.md` com o que mudou durante a implementação (depende de T073)
 - [ ] T075 (pessoa) Autorizar o push à `main` pelo fluxo de `specs/001-projeto-base-ci/contracts/ci.md` e confirmar que `verificacao` passa no GitHub com a etapa `carga`
 
 ---

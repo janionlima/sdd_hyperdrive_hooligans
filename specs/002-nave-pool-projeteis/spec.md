@@ -4,7 +4,7 @@
 
 **Criada em**: 2026-12-23
 
-**Status**: Aprovada em 2026-12-23
+**Status**: Aprovada em 2026-12-23 (atualizada em 2026-12-25, ao fim da implementação)
 
 **Entrada**: Descrição do usuário: "Spec 002 — Nave do jogador e pool de projéteis (Etapa 1 do roadmap em docs/gdd.md; base: seções 'Sistemas centrais', 'Modelo de dados', 'Arquitetura técnica' e 'Direção de arte e áudio'). Objetivo: o jogador controla a nave numa tela de rolagem lateral e a arma principal dispara sozinha, com projéteis reaproveitados por pool, sem inimigos ainda. É a primeira fatia jogável do núcleo."
 
@@ -593,6 +593,16 @@ do GDD, quando ele os define.
 - **Pool compartilhável**: o pool atende tipos diferentes de projétil para que os inimigos possam usá-lo na
   spec 003.
 - Depende da spec 001, concluída: esqueleto, validação de dados e verificação automática.
+
+## Mudanças durante a Implementação
+
+- **RN-002-16**: no teste da história 2, os tiros pareceram espaçados demais. A cadência do nível 1 da arma
+  inicial passou de 0,6 para 0,4 s, no dado e no exemplo do GDD; a regra não mudou.
+- **RN-002-21**: "inteiramente fora" vale também nos cantos: conta a distância do projétil à área de jogo, e
+  não só a cada borda.
+- **RN-002-24**: o teste de carga mantém até 1.050 projéteis, para que nunca haja menos de 1.000 ativos, nem
+  no passo em que alguns saem da tela.
+- **RN-002-27**: o casco resultante é informado na tela e no log.
 
 ## Questões em Aberto *(obrigatório)*
 
