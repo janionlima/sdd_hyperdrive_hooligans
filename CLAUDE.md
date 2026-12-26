@@ -27,7 +27,9 @@ Exigem `uv` e o Godot 4.7.2 exato, em `GODOT_BIN` ou no `PATH`. Preparação de 
 
 O código de saída do Godot e do gdUnit4 não basta: ambos terminam com 0 em alguns erros. Por isso, use `verificar.py` para concluir que algo passou.
 
-**Envio à `main`**: o GitHub só aceita commits já verificados, sem isenção. Envie `git push origin main:verificar`, espere `verificacao` passar, faça `git push origin main` e apague o branch `verificar`. O hook de pre-push verifica o commit enviado e leva pouco mais de 1 minuto.
+O `--import`, usado pelas etapas `testes`, `cena` e `carga`, restaura as abas da última sessão do editor: um JSON de `data/` que ficou aberto nele é regravado com tabulações. Feche essas abas no editor do Godot.
+
+**Envio à `main`**: o GitHub só aceita commits já verificados, sem isenção. Envie `git push origin main:verificar`, espere `verificacao` passar, faça `git push origin main` e apague o branch `verificar`. O hook de pre-push verifica o commit enviado e leva cerca de 1 minuto e meio.
 
 Consulte a seção pertinente do GDD antes de escrever uma spec ou plano; o "Roadmap de specs" define a numeração (000 a 025) e o portão de cada etapa.
 

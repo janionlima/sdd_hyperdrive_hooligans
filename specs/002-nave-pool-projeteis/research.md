@@ -110,3 +110,9 @@ Medido em 2026-12-25 com `uv run python tools/carga.py`, no PC de referência, e
 - **Condição**: havia outros programas abertos, inclusive dois jogos e editores, ao contrário do que pede o
   quickstart. Isso só pode ter piorado o resultado; com a máquina livre, a folga tende a ser maior.
 - **Pendente**: a medição no Steam Deck, obrigatória até o portão da etapa 2.
+
+## Tempo do hook com a etapa `carga` (T070)
+
+Medido em 2026-12-25, rodando `tools/pre_push.py` sobre o commit, sem enviar nada: **97 s**, contra 78 s na
+spec 001. A etapa `carga` leva cerca de 12 s sozinha. A maior parte continua sendo a etapa `ferramentas`, com
+cerca de 50 s. Acima da meta de cerca de 1 minuto; se incomodar, é por ela que se deve começar.
